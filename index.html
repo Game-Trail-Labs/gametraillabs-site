@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
-  <meta name="description" content="Game Trail Labs builds custom apps, integrates AI into existing business tools, and automates reporting and data entry. Try our interactive AI pricing demo.">
+  <meta name="description" content="Game Trail Labs builds custom apps, integrates AI into existing business tools, and automates reporting and data entry. Try interactive AI demos for customer inquiries and supplier pricing.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
   <script defer src="pricing.js"></script>
+  <script defer src="leads.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -24,7 +25,7 @@
     <nav aria-label="Main" id="nav">
       <a href="#home" aria-current="location">Home</a>
       <a href="#solutions">Solutions</a>
-      <a href="#demo">AI demo</a>
+      <a href="#demo">AI demos</a>
       <a href="#products">Products</a>
       <a href="#insights">Insights</a>
     </nav>
@@ -41,7 +42,7 @@
       <p>We build custom apps, connect your data, and automate everyday tasks across the tools you already use.</p>
       <div class="actions">
         <a class="btn" href="#solutions">Explore solutions <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Try AI demo</a>
+        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Try a demo</a>
       </div>
     </div>
   </section>
@@ -68,37 +69,85 @@
       </button>
     </div>
   </section>
-  <section class="wrap block" id="demo" aria-labelledby="demo-title">
-    <div class="eyebrow"><i></i>Interactive AI demo</div>
-    <h2 id="demo-title">From supplier email to updated prices</h2>
-    <p>Edit a price in the email. Watch the catalog change, then choose which updates to approve.</p>
-    <div class="workflow">
-      <div class="mail">
-        <div class="flow-head">
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier email</h3>
-          <button id="sample" type="button">Next sample <svg aria-hidden="true"><use href="#arr"/></svg></button>
-        </div>
-        <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small>Updated equipment pricing</small></div></div>
-        <label class="sr-only" for="supplier">Edit sample supplier email</label>
-        <textarea id="supplier" rows="5" maxlength="500" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="format" placeholder="WM-42 was $60, now $64."></textarea>
-        <p class="fine" id="format">Use one code and a dollar price per line. Try changing $104 to $84 or replacing HX-99 with PL-08.</p>
-      </div>
-      <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
-      <div class="review">
-        <div class="flow-head">
-          <h3 id="review-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Catalog review</h3>
-          <button type="button" id="restart">Reset</button>
-        </div>
-        <div id="changes" role="group" aria-labelledby="review-title"></div>
-        <p class="fine" id="policy">Changes of 10% or more need your selection. Unknown codes stay on hold.</p>
-        <p class="sr-only" id="reading" role="status"></p>
-        <button class="btn" id="approve" type="button">Approve selected</button>
-        <a href="#contact" id="automate" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  <section class="wrap block" id="demo" aria-labelledby="lead-title">
+    <span id="pricing" aria-hidden="true"></span>
+    <div class="demo-head">
+      <div class="eyebrow"><i></i>Interactive AI demos</div>
+      <div class="switcher" role="group" aria-label="Choose a demo">
+        <a href="#demo" aria-current="true">Customer inquiries</a>
+        <a href="#pricing">Supplier pricing</a>
       </div>
     </div>
-    <div class="footnote">
-      <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
-      <a href="#revenue" class="more">Try the revenue calculator <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <div id="intake">
+      <h2 id="lead-title">From first inquiry to a reply ready for review</h2>
+      <p>Choose a sample or edit the message. See which details come through and what the reply asks next.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Customer message</h3>
+            <button id="lead-reset" type="button">Reset</button>
+          </div>
+          <div id="scenarios" role="group" aria-label="Example inquiries"></div>
+          <label for="inquiry" class="sr-only">Edit customer inquiry</label>
+          <textarea id="inquiry" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="700" rows="5" aria-describedby="lead-hint" placeholder="Try a fictional request for TV mounting, cleaning, lawn care or plumbing."></textarea>
+          <p class="fine" id="lead-hint"></p>
+          <p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Use fictional details. This demo runs in your browser.</p>
+        </div>
+        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+        <div class="review">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Lead details</h3>
+            <span id="lead-badge"></span>
+          </div>
+          <dl id="fields">
+            <div><dt>Customer</dt><dd id="lead-name"></dd></div>
+            <div><dt>Contact</dt><dd id="lead-contact"></dd></div>
+            <div><dt>Service</dt><dd id="lead-service"></dd></div>
+            <div><dt>Requested time</dt><dd id="lead-when"></dd></div>
+          </dl>
+          <div class="draft-label"><label for="reply">Draft reply</label><button type="button" id="redraft" hidden>Regenerate</button></div>
+          <textarea id="reply" rows="4" spellcheck="false" autocomplete="off" maxlength="900" aria-describedby="lead-status" placeholder="A suggested reply will appear here for supported requests."></textarea>
+          <p class="fine" role="status" id="lead-status"></p>
+          <button class="btn" type="button" id="accept">Approve draft</button>
+          <a href="#contact" id="lead-cta" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      <div class="footnote">
+        <p class="fine">A small model identifies the service. Rules extract contact details and timing, then a template drafts the reply.</p>
+        <a href="#pricing" class="more">Try supplier pricing <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div id="price-demo" hidden>
+      <h2 id="demo-title">From supplier email to updated prices</h2>
+      <p>Edit a price in the email. Watch the catalog change, then choose which updates to approve.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier email</h3>
+            <button id="sample" type="button">Next sample <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          </div>
+          <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small>Updated equipment pricing</small></div></div>
+          <label class="sr-only" for="supplier">Edit sample supplier email</label>
+          <textarea id="supplier" rows="5" maxlength="500" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="format" placeholder="WM-42 was $60, now $64."></textarea>
+          <p class="fine" id="format">Use one code and a dollar price per line. Try changing $104 to $84 or replacing HX-99 with PL-08.</p>
+        </div>
+        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+        <div class="review">
+          <div class="flow-head">
+            <h3 id="review-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Catalog review</h3>
+            <button type="button" id="restart">Reset</button>
+          </div>
+          <div id="changes" role="group" aria-labelledby="review-title"></div>
+          <p class="fine" id="policy">Changes of 10% or more need your selection. Unknown codes stay on hold.</p>
+          <p class="sr-only" id="reading" role="status"></p>
+          <button class="btn" id="approve" type="button">Approve selected</button>
+          <a href="#contact" id="automate" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      <div class="footnote">
+        <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
+        <a href="#revenue" class="more">Try the revenue calculator <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
     </div>
   </section>
   <section class="wrap block" id="products" aria-labelledby="products-title">

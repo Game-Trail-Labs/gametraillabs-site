@@ -62,8 +62,8 @@ document.querySelectorAll('.card').forEach(card => {
     const demo = select('#example-link');
     demo.hidden = card.dataset.info === 'apps';
     const ai = card.dataset.info === 'auto';
-    demo.href = ai ? '#demo' : '#revenue';
-    demo.textContent = ai ? 'Try the AI demo' : 'Try the revenue calculator';
+    demo.href = ai ? '#pricing' : '#revenue';
+    demo.textContent = ai ? 'Try supplier pricing' : 'Try the revenue calculator';
     dialog.showModal();
   });
 });
@@ -235,3 +235,96 @@ approve.addEventListener('click', () => {
 });
 automate.addEventListener('click', () => { select('#topic').value = 'AI & automation'; });
 loadSample(0);
+
+// Both demos stay mounted so switching examples never loses work in the other demo.
+function showDemo() {
+  const isPricing = location.hash === '#pricing';
+  if (!isPricing && location.hash && location.hash !== '#demo') return;
+  select('#intake').hidden = isPricing;
+  select('#price-demo').hidden = !isPricing;
+  select('#demo').setAttribute('aria-labelledby', isPricing ? 'demo-title' : 'lead-title');
+  for (const link of document.querySelectorAll('.switcher a')) {
+    if (link.hash === (isPricing ? '#pricing' : '#demo')) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange',showDemo);
+showDemo();
+
+const inquiry = select('#inquiry');
+const reply = select('#reply');
+const accept = select('#accept');
+const redraft = select('#redraft');
+const leadCta = select('#lead-cta');
+const badge = select('#lead-badge');
+const feedback = select('#lead-status');
+let currentLead;
+let draftSource;
+let customized = false;
+
+function leadStatus() {
+  const stale = customized && draftSource !== inquiry.value;
+  const ready = currentLead.canApprove && !stale && Boolean(reply.value.trim());
+  badge.textContent = ready ? 'Ready for review' : 'Needs attention';
+  badge.className = ready ? 'ready' : 'flag';
+  feedback.textContent = stale ? 'Message changed. Regenerate to replace your edited draft.' :
+    !reply.value.trim() && currentLead.canApprove ? 'Enter a reply or regenerate the draft.' : currentLead.status;
+  accept.hidden = false;
+  accept.disabled = !ready;
+  leadCta.hidden = true;
+  redraft.hidden = !customized;
+}
+
+function generateReply() {
+  customized = false;
+  draftSource = inquiry.value;
+  reply.value = currentLead.draft;
+  leadStatus();
+}
+
+function readInquiry() {
+  currentLead = leads.analyze(inquiry.value);
+  for (const field of ['name','contact','service','when']) {
+    const output = select('#lead-'+field);
+    output.textContent = currentLead[field] || (field === 'service' ? 'Check request' : 'Not provided');
+    output.classList.toggle('flag',!currentLead[field]);
+  }
+  if (!customized) generateReply();
+  else leadStatus();
+}
+
+function chooseInquiry(index) {
+  for (const [i,button] of [...select('#scenarios').children].entries()) {
+    button.setAttribute('aria-pressed',String(i === index));
+  }
+  inquiry.value = leads.samples[index].text;
+  select('#lead-hint').textContent = leads.samples[index].hint;
+  customized = false;
+  readInquiry();
+}
+leads.samples.forEach((sample,i) => {
+  const button = part(select('#scenarios'),'button',sample.label);
+  button.type = 'button';
+  button.addEventListener('click', () => chooseInquiry(i));
+});
+select('#lead-reset').addEventListener('click',() => chooseInquiry(0));
+inquiry.addEventListener('input',readInquiry);
+reply.addEventListener('input',() => {
+  customized = reply.value !== currentLead.draft;
+  if (!customized) draftSource = inquiry.value;
+  leadStatus();
+});
+redraft.addEventListener('click',() => {
+  generateReply();
+  reply.focus();
+});
+accept.addEventListener('click',() => {
+  if (accept.disabled) return;
+  badge.textContent = 'Approved';
+  feedback.textContent = 'Draft approved in this demo. No message was sent.';
+  accept.hidden = true;
+  leadCta.hidden = false;
+  leadCta.focus({preventScroll:true});
+});
+leadCta.addEventListener('click',() => { select('#topic').value = 'AI & automation'; });
+chooseInquiry(0);
