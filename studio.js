@@ -44,12 +44,12 @@ const solutions = {
     'A job intake tool that lets installers capture site photos, flag missing measurements, and prepare an estimate for approval.'
   ],
   auto: [
-    'We map where information gets retyped or held up, then connect the tools involved. We use AI to sort unstructured information and keep sensitive decisions with your team.',
-    'Turn supplier emails into draft price updates. Match known item codes automatically and send unfamiliar items to a reviewer.'
+    'We integrate AI into your existing tools to read incoming requests, extract the details, and route work to the right person. Your team decides what needs approval.',
+    'When a supplier emails a new price sheet, AI extracts item codes and prices from the PDF. Software checks them against your catalog and flags missing codes or unusual price changes before you approve the update.'
   ],
   data: [
     'We bring data from separate systems into a consistent report, identify duplicates, and flag records that need a second look.',
-    'Compare lead sources with invoices and receipts so an agency can explain exactly why booked work and payments differ. Try the example in the Lab.'
+    'Compare lead sources with invoices and receipts so an agency can explain exactly why booked work and payments differ. Try the interactive revenue demo.'
   ]
 };
 const dialog = select('dialog');
