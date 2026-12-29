@@ -42,9 +42,9 @@ const solutions = {
     '#onboarding', 'Try onboarding'
   ],
   apps: [
-    'We design and build web and iOS apps for employees and customers. We start with the task people need to finish, then design the screens and data around it.',
-    'An installation team can capture site photos and measurements on a phone, then share an estimate through a customer portal.',
-    '#work', 'See our work'
+    'We design, build and maintain software for your team and your customers.',
+    'We built and published Don’t Panic, an iOS app with guided exercises, iCloud sync, progress charts and subscriptions.',
+    select('#app-study').getAttribute('href'), 'See our work →'
   ],
   data: [
     'We combine records from separate tools, check for duplicates and agree on what each metric means. Your team can trace the numbers back to the underlying records.',
@@ -68,6 +68,7 @@ document.querySelectorAll('.card').forEach(card => {
     const [copy, example, link, label] = solutions[card.dataset.info];
     select('#info-title').textContent = card.querySelector('strong').textContent;
     select('#info-copy').textContent = copy;
+    select('#app-services').hidden = card.dataset.info !== 'apps';
     select('#service-example').textContent = example;
     const demo = select('#example-link');
     demo.hidden = !link;
@@ -76,6 +77,7 @@ document.querySelectorAll('.card').forEach(card => {
       demo.textContent = label;
     }
     dialog.showModal();
+    dialog.scrollTop = 0;
   });
 });
 select('#example-link').addEventListener('click', () => dialog.close());

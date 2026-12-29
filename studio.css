@@ -95,6 +95,9 @@ dialog::backdrop{background:#03020acc;backdrop-filter:blur(5px)}
 dialog h2{font-size:34px;margin:20px 0 14px}
 dialog h3{font-size:20px;margin:22px 0 8px;letter-spacing:-.02em}
 dialog .btn{margin-top:24px}
+#app-services{margin:16px 0;padding-left:20px;font-size:15px;color:#ddd6ea;line-height:1.45}
+#app-services li+li{margin-top:5px}
+#app-services li::marker{color:var(--warm)}
 .close{position:absolute;right:17px;top:12px;width:40px;font-size:27px}
 body:has(dialog[open]){overflow:hidden}
 @media(hover:hover){

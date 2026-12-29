@@ -65,8 +65,8 @@
       </button>
       <button class="card" data-info="apps" aria-haspopup="dialog">
         <svg class="icon" aria-hidden="true" viewBox="0 0 44 44"><rect x="3" y="6" width="38" height="32" rx="5"/><path d="M3 15h38M9 10.5h.1m4 0h.1m4 0h.1m-2.2 12-4 4 4 4m14-8 4 4-4 4M24 21l-4 11"/></svg>
-        <strong>Custom software</strong>
-        <span>Build internal tools, customer portals and mobile apps that fit how people actually work.</span>
+        <strong>Custom software &amp; apps</strong>
+        <span>We build native iOS apps, web applications, customer portals and internal tools tailored to your business.</span>
         <svg class="corner" aria-hidden="true"><use href="#up"/></svg>
       </button>
       <button class="card" data-info="data" aria-haspopup="dialog">
@@ -269,7 +269,7 @@
         <div class="eyebrow"><i></i>In-house product · iOS</div>
         <h3><img src="favicon-64.png" width="48" height="48" alt="">Don’t Panic</h3>
         <p>We built and published a native iOS app that pairs guided breathing and grounding exercises with a personal journal. See how we handled iCloud sync, progress charts and subscriptions.</p>
-        <a class="more" href="products.html">Read the case study <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="more" href="products.html" id="app-study">Read the case study <svg aria-hidden="true"><use href="#arr"/></svg></a>
       </div>
       <div class="screens"><img src="app-panic-path-448.webp" loading="lazy" width="448" height="974" alt="Don’t Panic path selection on iPhone"><img loading="lazy" src="grounding-menu-448.webp" width="448" height="974" alt="Grounding exercises on iPhone"></div>
     </div>
@@ -316,7 +316,7 @@
           <option>Not sure yet</option>
           <option>AI integration</option>
           <option>Workflow automation</option>
-          <option>Custom software</option>
+          <option>Custom software &amp; apps</option>
           <option>Data &amp; analytics</option>
           <option>Systems integration</option>
           <option>AI agents</option>
@@ -335,7 +335,17 @@
 <dialog aria-labelledby="info-title">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <div class="eyebrow"><i></i>Services</div>
-  <h2 id="info-title"></h2><p id="info-copy"></p><h3>Example project</h3><p id="service-example"></p>
+  <h2 id="info-title"></h2><p id="info-copy"></p>
+  <ul id="app-services" hidden>
+    <li>Native iPhone and iPad apps</li>
+    <li>Custom web applications</li>
+    <li>Software as a service (SaaS) platforms</li>
+    <li>Customer and employee portals</li>
+    <li>Cloud infrastructure and backend development</li>
+    <li>AI-powered applications</li>
+    <li>App Store publishing and ongoing maintenance</li>
+  </ul>
+  <h3>Example project</h3><p id="service-example"></p>
   <a href="#contact" class="btn">Discuss a project <svg aria-hidden="true"><use href="#arr"/></svg></a>
   <a class="more" href="#demo" id="example-link" hidden>Explore an example</a>
 </dialog>
