@@ -27,31 +27,47 @@ window.addEventListener('resize', markSection);
 markSection();
 
 const solutions = {
-  apps: [
-    'We design and build iOS apps, web applications, and internal tools. We start with the task people need to finish, then work through the screens and data that support it.',
-    'A job intake tool that lets installers capture site photos, flag missing measurements, and prepare an estimate for approval.'
+  ai: [
+    'We add AI search, document analysis and drafting to the tools your team already uses. You choose which sources the assistant can read and who reviews its work.',
+    'A support assistant finds the relevant warranty terms, links to the original policy and drafts a reply for a team member to check.',
+    '#demo', 'Try the inquiry demo'
   ],
   auto: [
-    'We integrate AI into your existing tools to read incoming requests, extract the details, and route work to the right person. Your team decides what needs approval.',
-    'A custom integration could extract item codes and prices from supplier PDFs for approval. Try the text-only demo to see how a catalog review works.'
+    'We map the steps in a recurring process, set up rules for routine work and send exceptions to the right person.',
+    'When a new hire accepts an offer, create a checklist, notify IT about equipment and remind the manager about any unfinished steps.',
+    '#pricing', 'Try supplier pricing'
+  ],
+  apps: [
+    'We design and build web and iOS apps for employees and customers. We start with the task people need to finish, then design the screens and data around it.',
+    'An installation team can capture site photos and measurements on a phone, then share an estimate through a customer portal.'
   ],
   data: [
-    'We bring data from separate systems into a consistent report, identify duplicates, and flag records that need a second look.',
-    'Compare lead sources with invoices and receipts so an agency can explain exactly why booked work and payments differ. '
+    'We combine records from separate tools, check for duplicates and agree on what each metric means. Your team can trace the numbers back to the underlying records.',
+    'An agency dashboard links ad campaigns to invoices and payments so account managers can explain the difference between sales and cash collected.',
+    select('#agencies') ? '#agencies' : 'agencies.html', 'Explore the agency review'
+  ],
+  systems: [
+    'We connect business software through APIs and data imports. We define which system owns each field and flag failed updates for review.',
+    'When a salesperson confirms an order, reserve the items in inventory, create a draft invoice and return the order status to the sales team.'
+  ],
+  agents: [
+    'We build AI agents that work through several steps across your tools. You decide what they can access, which actions they can take and when they must ask for approval.',
+    'An agent checks for delayed shipments, looks up affected orders and delivery commitments, then prepares a list of customers to contact and drafts an update for each one.'
   ]
 };
 const dialog = select('dialog');
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', () => {
-    const [copy, example] = solutions[card.dataset.info];
+    const [copy, example, link, label] = solutions[card.dataset.info];
     select('#info-title').textContent = card.querySelector('strong').textContent;
     select('#info-copy').textContent = copy;
-    select('#example').textContent = example;
+    select('#service-example').textContent = example;
     const demo = select('#example-link');
-    demo.hidden = card.dataset.info === 'apps';
-    const ai = card.dataset.info === 'auto';
-    demo.href = ai ? '#pricing' : (select('#agencies') ? '#agencies' : 'agencies.html');
-    demo.textContent = ai ? 'Try supplier pricing' : 'Explore the agency review';
+    demo.hidden = !link;
+    if (link) {
+      demo.href = link;
+      demo.textContent = label;
+    }
     dialog.showModal();
   });
 });
@@ -175,7 +191,7 @@ approve.addEventListener('click', () => {
   automate.hidden = false;
   automate.focus({preventScroll:true});
 });
-automate.addEventListener('click', () => { select('#topic').value = 'AI & automation'; });
+automate.addEventListener('click', () => { select('#topic').value = 'Workflow automation'; });
 loadSample(0);
 
 // Both demos stay mounted so switching examples never loses work in the other demo.
@@ -268,5 +284,5 @@ accept.addEventListener('click',() => {
   leadCta.hidden = false;
   leadCta.focus({preventScroll:true});
 });
-leadCta.addEventListener('click',() => { select('#topic').value = 'AI & automation'; });
+leadCta.addEventListener('click',() => { select('#topic').value = 'AI integration'; });
 chooseInquiry(0);
