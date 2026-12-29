@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
   <meta name="description" content="Explore Don’t Panic, an iOS app by Game Trail Labs for breathing exercises, grounding and guided support.">
-  <title>Products | Game Trail Labs</title>
+  <title>Our work — Don’t Panic | Game Trail Labs</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
   <script defer src="shared.js"></script>
@@ -22,28 +22,36 @@
     <a href="index.html#home" class="brand"><img src="brand.webp" width="58" height="54" alt="">Game Trail Labs</a>
     <nav aria-label="Main" id="nav">
       <a href="index.html#home">Home</a>
-      <a href="index.html#solutions">Solutions</a>
-      <a href="agencies.html">For agencies</a>
-      <a href="index.html#demo">AI demos</a>
-      <a href="index.html#fees">Pricing</a>
-      <a aria-current="page" href="#products">Products</a>
+      <a href="index.html#solutions">Services</a>
+      <a href="index.html#demo">Interactive demos</a>
+      <a href="#products" aria-current="page">Our work</a>
+      <a href="index.html#process">How we work</a>
     </nav>
-    <a class="contact" href="index.html#contact">Get in touch <svg aria-hidden="true"><use href="#up"/></svg></a>
+    <a class="contact" href="index.html#contact">Discuss a project <svg aria-hidden="true"><use href="#up"/></svg></a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span></button>
   </div>
 </header>
 <main id="content">
   <section class="wrap block" id="products" aria-labelledby="products-title">
-    <div class="eyebrow"><i></i>Game Trail Labs</div>
-    <h1 id="products-title">Our products</h1>
+    <div class="eyebrow"><i></i>Our work · In-house product</div>
+    <h1 id="products-title">Building Don’t Panic for iOS</h1>
     <div class="panel product">
       <div>
         <div class="eyebrow"><i></i>Available on iOS</div>
         <h2 ><img src="favicon-64.png" width="48" height="48" alt="">Don’t Panic</h2>
-        <p>Guided breathing, grounding exercises, and a panic button for the moments when it’s hard to know what to do next.</p>
+        <p>We designed and published Don’t Panic, an iOS app that puts breathing and grounding exercises within reach during a difficult moment. The challenge was to keep those tools easy to find while making room for a journal, goals and progress charts.</p>
         <a class="more" href="https://dont-panic-app.com/">Explore the app <svg aria-hidden="true"><use href="#up"/></svg></a>
       </div>
       <div class="screens"><img src="app-panic-path-448.webp" width="448" height="974" alt="Don’t Panic path selection on iPhone" ><img src="grounding-menu-448.webp" width="448" height="974" alt="Grounding exercises on iPhone" ></div>
+    </div>
+  </section>
+  <section class="wrap block notices" aria-labelledby="build-title">
+    <h2 id="build-title">Behind the app</h2>
+    <div class="checks">
+      <div><small>01 / Native experience</small><h3>One place to start</h3><p>We built the app in Swift and SwiftUI. A central panic button opens a guided sequence, while separate tabs keep learning and progress tracking out of the way.</p></div>
+      <div><small>02 / Data architecture</small><h3>Progress across devices</h3><p>The app stores entries locally. CloudKit syncs journal entries, goals and exposure exercises across the user’s devices through their private iCloud database.</p></div>
+      <div><small>03 / Visualization</small><h3>From entries to patterns</h3><p>We turned journal entries into charts so people can look back over time and see changes without rereading every entry.</p></div>
+      <div><small>04 / Subscriptions and release</small><h3>From testing to the App Store</h3><p>We integrated Apple’s StoreKit for trials and subscriptions, tested access across subscription states and published the app under Game Trail Labs.</p></div>
     </div>
   </section>
   <div class="wrap product-tail"><p>Interested in building an app for your business?</p><a class="more" href="index.html#contact">Discuss your project <svg aria-hidden="true"><use href="#arr"/></svg></a></div>

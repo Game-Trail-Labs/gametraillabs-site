@@ -4,7 +4,7 @@ const {samples,analyze} = require('../leads.js');
 
 test('classifies all samples and uses only supplied lead details', () => {
   const [tv,clean,lawn] = samples.map(s=>analyze(s.text));
-  assert.deepEqual([tv.service,clean.service,lawn.service],samples.map(s=>s.label));
+  assert.deepEqual(samples.map(s=>analyze(s.text).service),samples.map(s=>s.label));
   assert.deepEqual([tv.name,tv.contact,tv.when],['Maya Chen','(210) 555-0142','Friday afternoon']);
   assert.ok(tv.canApprove);
   assert.match(tv.draft,/Hi Maya,.*Friday afternoon.*photo/);

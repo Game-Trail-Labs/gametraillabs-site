@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
-  <meta name="description" content="Game Trail Labs builds custom software, integrates AI and connects business systems. Explore automation ideas, try interactive demos and see example pricing.">
+  <meta name="description" content="Game Trail Labs builds custom software, integrates AI and connects business systems. Try interactive demos and explore our work.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
   <script defer src="shared.js"></script>
   <script defer src="pricing.js"></script>
   <script defer src="leads.js"></script>
+  <script defer src="examples.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -24,14 +25,13 @@
   <div class="wrap head">
     <a href="#home" class="brand"><img src="brand.webp" width="58" height="54" alt="">Game Trail Labs</a>
     <nav aria-label="Main" id="nav">
-      <a href="#home" aria-current="location">Home</a>
-      <a href="#solutions">Solutions</a>
-      <a href="agencies.html">For agencies</a>
-      <a href="#demo">AI demos</a>
-      <a href="#fees">Pricing</a>
-      <a href="products.html">Products</a>
+      <a href="#home">Home</a>
+      <a href="#solutions">Services</a>
+      <a href="#demo">Interactive demos</a>
+      <a href="#work">Our work</a>
+      <a href="#process">How we work</a>
     </nav>
-    <a class="contact" href="#contact">Get in touch <svg aria-hidden="true"><use href="#up"/></svg></a>
+    <a class="contact" href="#contact">Discuss a project <svg aria-hidden="true"><use href="#up"/></svg></a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span></button>
   </div>
 </header>
@@ -44,7 +44,7 @@
       <p>We build custom software around the way your business works. We connect your data, automate routine tasks and integrate AI into the tools your team uses.</p>
       <div class="actions">
         <a class="btn" href="#contact">Discuss your project <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Explore live demos</a>
+        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Explore demos</a>
       </div>
     </div>
   </section>
@@ -90,23 +90,101 @@
     </div>
     <a href="#contact" class="more" data-topic="Not sure yet">Have another idea? Tell us about it <svg aria-hidden="true"><use href="#arr"/></svg></a>
   </section>
-  <aside class="wrap feature">
-    <div><div class="eyebrow"><i></i>For marketing agencies</div>
-    <h2>Which revenue number belongs in your client report?</h2>
-    <p>See why $9,600 in first invoices and $10,900 in net payments can both be right.</p></div>
-    <a class="btn glass" href="agencies.html">Explore the $750 review <svg aria-hidden="true"><use href="#arr"/></svg></a>
-  </aside>
-  <section class="wrap block" id="demo" aria-labelledby="lead-title">
-    <span id="pricing" aria-hidden="true"></span>
-    <div class="demo-head">
-      <div class="eyebrow"><i></i>Interactive AI demos</div>
-      <div class="switcher" role="group" aria-label="Choose a demo">
-        <a href="#demo" aria-current="true">Customer inquiries</a>
-        <a href="#pricing">Supplier pricing</a>
-      </div>
+  <section class="wrap block" id="demo" aria-labelledby="demos-title">
+    <div class="eyebrow"><i></i>Interactive demos</div>
+    <h2 id="demos-title">Try a workflow</h2>
+    <p>Explore six simulations with fictional data. Everything runs in your browser. Nothing is uploaded or sent.</p>
+    <div class="switcher" role="group" aria-label="Choose a demo">
+      <a href="#demo" aria-current="true" aria-controls="knowledge">Knowledge assistant</a>
+      <a href="#operations" aria-controls="orders">Operations agent</a>
+      <a href="#onboarding" aria-controls="hire">Onboarding</a>
+      <a href="#dashboard" aria-controls="metrics">Business dashboard</a>
+      <a href="#inquiries" aria-controls="intake">Customer inquiries</a>
+      <a href="#pricing" aria-controls="price-demo">Supplier pricing</a>
     </div>
-    <div id="intake">
-      <h2 id="lead-title">From first inquiry to a reply ready for review</h2>
+    <span class="anchor" id="operations"></span><span class="anchor" id="onboarding"></span>
+    <span class="anchor" id="dashboard"></span><span class="anchor" id="inquiries"></span><span class="anchor" id="pricing"></span>
+    <div id="knowledge">
+      <h3>Find an answer in the company handbook</h3>
+      <p>Pick a question or ask your own about the sample policies. Check the passage behind the answer.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>Ask the assistant</h4><button type="button" id="reset-policy">Reset</button></div>
+          <div class="questions" role="group" aria-label="Example questions">
+            <button type="button">Can I return an opened item?</button>
+            <button type="button">Who approves rush shipping?</button>
+            <button type="button">How long is the warranty?</button>
+          </div>
+          <form id="ask"><label for="question">Your question</label>
+            <input type="text" id="question" autocomplete="off" maxlength="150" required placeholder="Ask about a sample policy">
+            <button class="btn" type="submit">Find answer <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          </form>
+        </div>
+        <div class="review" aria-live="polite">
+          <div class="eyebrow"><i></i>Handbook answer</div>
+          <p class="answer" id="policy-answer"></p>
+          <div class="evidence" id="citation"><strong id="source-title"></strong><p id="source-text"></p></div>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">This example matches keywords to three sample policies and shows a prepared answer.</p><a class="more" href="#contact" data-topic="AI integration">Discuss an assistant <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="orders" hidden>
+      <h3>Resolve an order before it ships late</h3>
+      <p>Compare stock across locations, review the agent’s plan and decide whether to update three systems.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>Order #1048</h4><button id="order-reset">Reset</button></div>
+          <p class="fine">Northline Design · $80 per unit · Ships today</p>
+          <label for="units">Units ordered <output id="unit-total" for="units"></output></label>
+          <input type="range" id="units" min="1" max="20" value="12">
+          <dl class="records"><div><dt>Inventory · Austin</dt><dd id="local-stock"></dd></div><div><dt>Inventory · Dallas</dt><dd id="remote-stock"></dd></div><div><dt>CRM status</dt><dd id="crm-state"></dd></div><div><dt>Accounting</dt><dd id="billing-state"></dd></div></dl>
+        </div>
+        <div class="review">
+          <div class="eyebrow"><i></i>Operations agent</div>
+          <div aria-live="polite"><p class="answer" id="decision"></p><p id="reason"></p></div>
+          <button class="btn" id="order-approve">Approve plan</button>
+          <p class="fine">Change the quantity to test a shortage. Each change starts a new simulation.</p>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">A fixed set of rules simulates an agent checking inventory, sales and billing.</p><a class="more" href="#contact" data-topic="AI agents">Discuss an agent <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="hire" hidden>
+      <h3>Turn an accepted offer into a first-day plan</h3>
+      <p>Choose a role and work location. See which tasks can start immediately and which need approval.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>New hire · Riley Chen</h4><button id="hire-reset">Reset</button></div>
+          <label for="hire-role">Department</label><select id="hire-role"><option value="sales">Sales</option><option value="design">Design</option><option value="finance">Finance</option></select>
+          <label for="hire-location">Work location</label><select id="hire-location"><option value="remote">Remote</option><option value="office">Office</option></select>
+          <button class="btn" id="hire-start">Start onboarding</button>
+        </div>
+        <div class="review">
+          <div class="eyebrow"><i></i>Onboarding checklist</div>
+          <div aria-live="polite"><p class="answer" id="hire-phase"></p><ol class="steps" id="checklist"></ol></div>
+          <button class="btn" id="hire-approve" hidden>Approve access request</button>
+        </div>
+      </div>
+      <a class="more" href="#contact" data-topic="Workflow automation">Discuss a workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <div id="metrics" hidden>
+      <h3>Spot a change in your sales mix</h3>
+      <p>Compare three months of sales across channels. Select a channel to see what changed.</p>
+      <div class="workflow">
+        <div class="mail">
+          <label for="channel">Sales channel</label>
+          <select id="channel"><option value="all">All channels</option><option value="online">Online</option><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select>
+          <div id="sales-chart"></div>
+        </div>
+        <div class="review" aria-live="polite">
+          <div class="eyebrow"><i></i>Quarter in review</div>
+          <p class="answer" id="sales-total"></p><p id="sales-trend"></p>
+          <p id="sales-insight" class="evidence"></p>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">This simulation uses calculated totals and a template to summarize the trend.</p><a class="more" href="#contact" data-topic="Data &amp; analytics">Discuss your data <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="intake" hidden>
+      <h3 id="lead-title">From first inquiry to a reply ready for review</h3>
       <p>Choose a sample or edit the message. See which details come through and what the reply asks next.</p>
       <div class="workflow">
         <div class="mail">
@@ -116,7 +194,7 @@
           </div>
           <div id="scenarios" role="group" aria-label="Example inquiries"></div>
           <label for="inquiry" class="sr-only">Edit customer inquiry</label>
-          <textarea id="inquiry" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="700" rows="5" aria-describedby="lead-hint" placeholder="Try a fictional request for TV mounting, cleaning, lawn care or plumbing."></textarea>
+          <textarea id="inquiry" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="700" rows="5" aria-describedby="lead-hint" placeholder="Try a sample request for training, catering or installation."></textarea>
           <p class="fine" id="lead-hint"></p>
           <p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Use fictional details. This demo runs in your browser.</p>
         </div>
@@ -145,16 +223,16 @@
       </div>
     </div>
     <div id="price-demo" hidden>
-      <h2 id="demo-title">From supplier email to updated prices</h2>
-      <p>Edit a price in the email. Watch the catalog change, then choose which updates to approve.</p>
+      <h3 id="demo-title">Extract prices from a supplier document</h3>
+      <p>Edit a sample email or invoice. Check the extracted item codes and prices before updating the catalog.</p>
       <div class="workflow">
         <div class="mail">
           <div class="flow-head">
-            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier email</h3>
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier document</h3>
             <button id="sample" type="button">Next sample <svg aria-hidden="true"><use href="#arr"/></svg></button>
           </div>
-          <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small>Updated equipment pricing</small></div></div>
-          <label class="sr-only" for="supplier">Edit sample supplier email</label>
+          <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small id="document-type">Updated equipment pricing</small></div></div>
+          <label class="sr-only" for="supplier">Edit sample supplier document</label>
           <textarea id="supplier" rows="5" maxlength="500" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="format" placeholder="WM-42 was $60, now $64."></textarea>
           <p class="fine" id="format">Use one code and a dollar price per line. Try changing $104 to $84 or replacing HX-99 with PL-08.</p>
         </div>
@@ -173,58 +251,63 @@
       </div>
       <div class="footnote">
         <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
-        <a href="agencies.html#revenue" class="more">Try the revenue calculator <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a href="#contact" data-topic="Systems integration" class="more">Discuss an integration <svg aria-hidden="true"><use href="#arr"/></svg></a>
       </div>
     </div>
   </section>
-  <section class="wrap block" id="fees" aria-labelledby="fees-title">
-    <div class="eyebrow"><i></i>Example projects &amp; pricing</div>
-    <h2 id="fees-title">Start with one task.</h2>
-    <p>Here are three ways to get started. Have a different project in mind? We’ll check what your current tools can do first and agree on scope, price and handoff in writing.</p>
-    <div class="fees">
-      <div><h3>Report review</h3><strong>$750 <small>fixed fee</small></strong><p>Trace one campaign from lead to payment. Get a client report, a list of exceptions and a reusable workbook.</p><a href="agencies.html" class="more">See the agency offer <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-      <div><h3>Workflow automation</h3><strong><small>From</small> $3,000</strong><p>Automate one recurring task. We’ll build and test the workflow, add review steps and show your team how to run it.</p><a href="#contact" data-topic="Workflow automation" class="more">Discuss a workflow <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-      <div><h3>Data integration</h3><strong><small>From</small> $5,000</strong><p>Connect records across your business tools. We’ll document the matching rules and flag exceptions for review.</p><a href="#contact" data-topic="Systems integration" class="more">Discuss an integration <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+  <section class="wrap block" id="experience" aria-labelledby="experience-title">
+    <div class="experience">
+      <div><div class="eyebrow"><i></i>Our background</div><h2 id="experience-title">Built with enterprise experience.</h2></div>
+      <div><p>Our experience spans enterprise AI adoption, cloud infrastructure, software delivery and systems integration. We bring those practices to businesses of every size.</p>
+      <p>We plan for the parts that matter after launch. Who can access the data? What happens when a system goes offline? How does your team take over?</p></div>
     </div>
-    <p class="fine">Prices in USD. We quote custom apps separately and identify any ongoing software costs before you commit.</p>
+  </section>
+  <section class="wrap block" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Our work</h2>
+    <div class="panel product">
+      <div>
+        <div class="eyebrow"><i></i>In-house product · iOS</div>
+        <h3><img src="favicon-64.png" width="48" height="48" alt="">Don’t Panic</h3>
+        <p>We built and published a native iOS app that pairs guided breathing and grounding exercises with a personal journal. See how we handled iCloud sync, progress charts and subscriptions.</p>
+        <a class="more" href="products.html">Read the case study <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+      <div class="screens"><img src="app-panic-path-448.webp" loading="lazy" width="448" height="974" alt="Don’t Panic path selection on iPhone"><img loading="lazy" src="grounding-menu-448.webp" width="448" height="974" alt="Grounding exercises on iPhone"></div>
+    </div>
   </section>
   <section class="wrap block notices" id="process" aria-labelledby="process-title">
     <h2 id="process-title">How we work</h2>
-    <details open><summary>What happens after I get in touch?</summary>
-      <p>We start by email with a free fit check. A short description and the names of your tools are enough. We’ll agree on a test case, a delivery date and a fixed scope before starting work.</p>
+    <div class="checks">
+      <div><small>01 / Discovery</small><h3>Start with a real task</h3><p>Tell us by email where work slows down. We check what your current tools can do and agree on one example that a solution needs to handle.</p></div>
+      <div><small>02 / Scope</small><h3>Define success together</h3><p>We put the scope, price, timeline and handoff in writing. Before development we agree on data access, approvals and how to test the result.</p></div>
+      <div><small>03 / Development</small><h3>Build and test</h3><p>We start with sample data, share a working version and test it with you. We check common cases and exceptions, including what happens when a connection fails.</p></div>
+      <div><small>04 / Launch</small><h3>Hand it over</h3><p>We help your team launch, document how to run the software and show you how to handle exceptions. Ongoing support is available by separate agreement.</p></div>
+    </div>
+  </section>
+  <section class="wrap block notices" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details id="fees"><summary>How much does a project cost?</summary>
+      <p>Most custom development projects start at $3,000 USD. After a free initial review, we’ll send a written proposal with the scope, deliverables, timeline and price. We’ll flag any ongoing software costs before you commit.</p>
+    </details>
+    <details><summary>Can you work with our existing software?</summary>
+      <p>Yes. Tell us which tools you use. We’ll check their APIs, export options and licensing before recommending a connection or a custom build.</p>
     </details>
     <details><summary>How do you handle our data?</summary>
-      <p>We start with fictional examples or column names. If a project needs real records, we agree on the minimum fields, who can access them, how to transfer them and when to delete them. We ask before using client data with any external AI provider.</p>
-      <p>The demos run in your browser. They use fictional examples and don’t send your entries to us.</p>
+      <p>We start with fictional examples or column names. If we need real records, we agree on the minimum fields, access, transfer and deletion. We ask before using client data with any external AI provider.</p>
+      <p>These demos use fictional examples and run in your browser. They don’t send your entries to us.</p>
     </details>
-    <details><summary>Who runs the finished workflow?</summary>
-      <p>Your team does. We test the handoff with you and provide instructions for running the workflow and handling exceptions. Ongoing maintenance and monitoring require a separate agreement.</p>
+    <details><summary>Does every project need AI?</summary>
+      <p>No. We use rules for predictable steps like matching identifiers or calculating totals. AI can help when the work involves interpreting text, searching documents or preparing drafts for review.</p>
     </details>
-  </section>
-  <section class="wrap block" id="insights" aria-labelledby="insights-title">
-    <h2 id="insights-title">Insights</h2>
-    <details><summary>Which revenue number belongs in a client report?</summary>
-      <p>Start with the decision. First invoices tell an agency what an initial sale is worth. All invoices include follow-on work from those same customers. Net collections tell the operator how much money has come in after refunds.</p>
-      <p>Keep the customer group and cutoff date the same. If the first invoices add up to $9,600 and the same customers book another $2,800 in invoiced work, the total is $12,400. With $800 still outstanding and $700 refunded, the business has collected $10,900 net.</p>
-      <p>Show each total with its definition. List unassigned receipts separately, and avoid crediting the ad with every return visit without supporting evidence.</p>
-      <a class="more" href="agencies.html#revenue">Try the numbers <svg aria-hidden="true"><use href="#arr"/></svg></a>
-    </details>
-    <details><summary>How to choose the first workflow to automate</summary>
-      <p>Find a task someone repeated last week. Ask them to walk through one normal example and one that went wrong. Write down what starts the task, which systems it touches, and who decides when it’s finished.</p>
-      <p>Consider a supplier price update. Exact product codes can match automatically. An unfamiliar code or a change in pack size needs a person to confirm it. Test those exceptions on a copy before updating live prices.</p>
-      <p>Time the next run, including corrections. The best measure of success is how much work your team gets back after review.</p>
-    </details>
-    <details><summary>Where does AI belong in a reporting workflow?</summary>
-      <p>Use fixed rules for totals, payment IDs, and date ranges. These should give the same result each time. Keep a reference to the original record so a reviewer can check the math.</p>
-      <p>AI can help organize handwritten notes or draft a plain-language summary of verified figures. Give it only the fields it needs. Have someone check that every claim follows from the records before sending the report.</p>
+    <details><summary>Who runs the software after launch?</summary>
+      <p>Your team can run it with the instructions we provide. If you want us to maintain or monitor it, we’ll define responsibilities, support hours and costs separately.</p>
     </details>
   </section>
   <section class="wrap block" id="contact" aria-labelledby="contact-title">
     <div class="panel inquiry">
       <div>
-        <div class="eyebrow"><i></i>Get in touch</div>
-        <h2 id="contact-title">What could we<br>automate for you?</h2>
-        <p>Tell us about a task you keep repeating or a problem your current tools can’t solve. You don’t need to know what to build. We’ll reply by email.</p>
+        <div class="eyebrow"><i></i>Discuss a project</div>
+        <h2 id="contact-title">What would you<br>like to build?</h2>
+        <p>Tell us about a problem, an idea or a task that takes too long. A few sentences are enough. We’ll reply by email.</p>
         <a class="more" href="mailto:inquiries@gametraillabs.com">inquiries@gametraillabs.com <svg aria-hidden="true"><use href="#up"/></svg></a>
       </div>
       <form id="project" class="compose">
@@ -237,11 +320,10 @@
           <option>Data &amp; analytics</option>
           <option>Systems integration</option>
           <option>AI agents</option>
-          <option>Agency report review</option>
           <option>Other inquiry</option>
         </select>
         <label for="description">What would you like to change?</label>
-        <textarea id="description" rows="4" maxlength="850" required placeholder="Our team spends too much time on…"></textarea>
+        <textarea id="description" rows="4" maxlength="850" required placeholder="We’d like to…"></textarea>
         <p class="fine">Leave out sensitive information. You’ll review and send the message in your email app.</p>
         <button class="btn" type="submit">Open email draft <svg aria-hidden="true"><use href="#up"/></svg></button>
         <div role="status" class="feedback"></div>
@@ -249,13 +331,13 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><span>© 2026 Game Trail Labs, LLC</span><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap"><span>© 2026 Game Trail Labs, LLC</span><a href="agencies.html">For agencies</a><a href="#home">Back to top ↑</a></footer>
 <dialog aria-labelledby="info-title">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-  <div class="eyebrow"><i></i>Solutions</div>
+  <div class="eyebrow"><i></i>Services</div>
   <h2 id="info-title"></h2><p id="info-copy"></p><h3>Example project</h3><p id="service-example"></p>
   <a href="#contact" class="btn">Discuss a project <svg aria-hidden="true"><use href="#arr"/></svg></a>
-  <a class="more" href="#demo" id="example-link" hidden>Try the AI demo</a>
+  <a class="more" href="#demo" id="example-link" hidden>Explore an example</a>
 </dialog>
 </body>
 </html>

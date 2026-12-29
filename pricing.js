@@ -11,7 +11,7 @@ const pricing = (() => {
   ]);
   const samples = [
     'WM-42 is now $64, up from $60.\nCB-10 was $18, now $16.50.\nSB-20 moves from $80 to $104.\nHX-99 is $32 each.',
-    'PL-08 drops to $9.50.\nSB-20 is still $80.\nWM-42 was $60, now $65.\nCB-10 is $14 or $17 depending on stock.',
+    'PL-08  $9.50\nSB-20  $80.00\nWM-42  $65.00\nCB-10  $22.00',
     'WM-42 is now $55, previously $60.\nPL-08 was $10, now $12.\nCB-10 stays at $18.\nSB-20 price pending.'
   ];
   const training = [

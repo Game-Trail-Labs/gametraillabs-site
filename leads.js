@@ -18,11 +18,25 @@ const leads = (() => {
       label:'Lawn care',
       text:'My name is Sam Ortiz. Do you offer weekly lawn mowing and edging? I’d like to start on Monday morning.',
       hint:'Try adding “Call me at 512-555-0136” to complete the lead.'
+    },
+    {
+      label:'Team training',
+      text:'Hi, I’m Alex Lee. Can you run a software training session for our new hires next week? Email alex@example.com.',
+      hint:'Change “next week” to “Tuesday morning” and check the draft.'
+    },
+    {
+      label:'Event catering',
+      text:'This is Casey Park. Could you cater our conference on Friday? My email is casey@example.com.',
+      hint:'Try adding a phone number to see how conflicting contact options are handled.'
     }
   ];
 
   // Synthetic, labeled messages. Term weights downweight shared words.
   const categories = [
+    ['Team training', 'software training|staff workshop|team training|employee workshop|onboarding session|training session',
+      'How many people will attend, and which topics should the session cover?'],
+    ['Event catering', 'cater our conference|event catering|office lunch|catering|cater an event',
+      'How many guests are you expecting, and are there any dietary restrictions?'],
     ['TV mounting', 'mount a tv on the wall|television installation|hang my television above the fireplace|tv wall bracket mounting|install a flat screen tv|mounting a television',
       'Could you send a photo of the wall and let us know if you already have a mount?'],
     ['Cleaning', 'clean my house|deep cleaning|housekeeping services|move out cleaning|home cleaner|clean an apartment|maid service',

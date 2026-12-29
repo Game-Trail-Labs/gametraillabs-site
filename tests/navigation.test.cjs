@@ -19,8 +19,17 @@ for (const page of pages) {
     }
   });
 }
-test('agency offer includes an actual PDF and the price shown on the homepage', () => {
+test('fixed-fee agency offer is separate from general project pricing', () => {
   assert.ok(read('agency-report-example.pdf').startsWith('%PDF-'));
-  for(const page of pages.slice(0,2)) assert.match(read(page),/\$750/);
+  assert.match(read('agencies.html'),/\$750/);
+  assert.doesNotMatch(read('index.html'),/\$750|\$5,000/);
+  assert.match(read('index.html'),/<details id="fees">[\s\S]*?\$3,000 USD/);
+  for (const page of pages) {
+    const nav = read(page).match(/<nav\b[\s\S]*?<\/nav>/)[0];
+    assert.doesNotMatch(nav,/Pricing|For agencies|Products/);
+    for (const title of ['Home','Services','Interactive demos','Our work','How we work']) {
+      assert.ok(nav.includes('>'+title+'<'));
+    }
+  }
   assert.match(read('agencies.html'),/agency-report-example\.pdf/);
 });
