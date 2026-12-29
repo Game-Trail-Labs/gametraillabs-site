@@ -199,3 +199,72 @@ body:has(dialog[open]){overflow:hidden}
 @media(forced-colors:active){h1 span{-webkit-text-fill-color:currentColor}.btn{border:1px solid}}
 @media print{header,.actions,#contact,footer{display:none}*{color:black!important;background:white!important;-webkit-text-fill-color:currentColor!important}}
 
+
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#demo h2{margin:17px 0 10px}
+.workflow{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;border-radius:20px;background:radial-gradient(ellipse at top left,#ff766510,transparent 55%),#120e1f;border:1px solid #40314b}
+.mail,.review{padding:clamp(25px,3.1vw,48px)}
+.review{border-left:1px solid #40314b;border-radius:0 20px 20px 0;background:radial-gradient(ellipse at top right,#9249f217,transparent 70%),#100c1c}
+.flow-head,.flow-head h3,.flow-head button,.sender,.item,.footnote{display:flex;align-items:center;gap:10px}
+.flow-head,.footnote{justify-content:space-between}
+.flow-head h3{font-size:clamp(19px,1.65vw,25px);letter-spacing:-.035em}
+.flow-head h3 svg{width:23px;height:23px;color:var(--warm)}
+.review h3 svg{color:#d6a7ff}
+.flow-head button{color:#d3b5f6;font-size:14px;gap:6px;min-height:36px}
+.flow-head button:hover{text-decoration:underline}
+.flow-head button svg{width:16px}
+.sender{margin:22px 0 17px;gap:13px}
+.sender>span,.bridge,.tick,.dash{display:grid;place-items:center;border-radius:50%;background:#382239;color:#ffb58e;font-weight:bold}
+.sender>span{width:42px;height:42px;font-size:14px}
+.workflow small{display:block;color:var(--dim);font-size:13px}
+#supplier{padding:18px;line-height:1.95;font-size:16px;color:#f4efff;background:#0c0915;border-color:#574165}
+#supplier:focus{outline:2px solid var(--warm);outline-offset:1px}
+.bridge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #634455;width:44px;height:44px;background:#29192e;box-shadow:0 6px 20px #06041599}
+#changes{margin-top:12px;max-height:355px;overflow:auto}
+.item{margin:0;line-height:1.45;padding:10px 0;border-bottom:1px solid #ffffff14;font-size:15px;gap:13px}
+label.item{cursor:pointer}
+label.item:hover{background:#ffffff05}
+.item input,.tick,.dash{width:18px;height:18px;flex:none;margin:0;accent-color:#ffa482}
+.item input:focus-visible{outline-offset:-1px}
+.tick,.dash{border-radius:5px;font-size:13px}
+.tick{color:#86e1cd;background:#23413f}
+.dash{color:#b4a6c3;background:#32293d}
+.item .prices{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.prices span{color:var(--dim)}
+.prices b{white-space:nowrap}
+.workflow .flag{color:#ffb784}
+.workflow .ready{color:#7ddac3}
+.review .btn{margin-top:17px;width:100%;min-height:46px;padding-block:12px}
+.review .btn:disabled{background:#32293f;color:#c6b9d8;transform:none;cursor:default}
+.footnote{gap:28px;align-items:baseline}
+.footnote .more{white-space:nowrap;margin-top:16px;font-size:15px}
+#example-link{margin-left:15px}
+@media(max-width:920px){
+  .workflow{grid-template-columns:1fr}
+  .review{border-radius:0 0 20px 20px;border:0;border-top:1px solid #40314b}
+  .bridge{display:none}
+  .footnote{display:block}
+  #supplier{line-height:1.6;height:150px}
+}
+@media(max-width:540px){
+  #demo h2{font-size:30px}
+  .workflow{margin-top:20px}
+  .mail,.review{padding:18px}
+  .sender{margin:12px 0}
+  .sender strong,.item{font-size:14px}
+  .flow-head h3{font-size:17px;gap:7px}
+  .flow-head h3 svg{width:19px}
+  .flow-head button{font-size:13px}
+  .item{gap:8px}
+  .item .prices{font-size:13px}
+  .workflow .fine{font-size:13px;margin-top:10px}
+  #supplier{padding:11px;height:176px}
+  #example-link{margin-left:0;display:flex}
+}
+@media(max-width:380px){
+  .flow-head h3 svg,.flow-head button svg{display:none}
+  .mail,.review{padding:13px}
+  .workflow small{font-size:12px}
+  .prices span{display:block}
+}

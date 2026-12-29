@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
-  <meta name="description" content="Game Trail Labs builds custom apps, integrates AI into existing business tools, and automates reporting and data entry. Try our interactive revenue demo.">
+  <meta name="description" content="Game Trail Labs builds custom apps, integrates AI into existing business tools, and automates reporting and data entry. Try our interactive AI pricing demo.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
+  <script defer src="pricing.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -23,8 +24,8 @@
     <nav aria-label="Main" id="nav">
       <a href="#home" aria-current="location">Home</a>
       <a href="#solutions">Solutions</a>
+      <a href="#demo">AI demo</a>
       <a href="#products">Products</a>
-      <a href="#demo">Live demo</a>
       <a href="#insights">Insights</a>
     </nav>
     <a class="contact" href="#contact">Get in touch <svg aria-hidden="true"><use href="#up"/></svg></a>
@@ -40,7 +41,7 @@
       <p>We build custom apps, connect your data, and automate everyday tasks across the tools you already use.</p>
       <div class="actions">
         <a class="btn" href="#solutions">Explore solutions <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Try the demo</a>
+        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Try AI demo</a>
       </div>
     </div>
   </section>
@@ -67,6 +68,39 @@
       </button>
     </div>
   </section>
+  <section class="wrap block" id="demo" aria-labelledby="demo-title">
+    <div class="eyebrow"><i></i>Interactive AI demo</div>
+    <h2 id="demo-title">From supplier email to updated prices</h2>
+    <p>Edit a price in the email. Watch the catalog change, then choose which updates to approve.</p>
+    <div class="workflow">
+      <div class="mail">
+        <div class="flow-head">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier email</h3>
+          <button id="sample" type="button">Next sample <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        </div>
+        <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small>Updated equipment pricing</small></div></div>
+        <label class="sr-only" for="supplier">Edit sample supplier email</label>
+        <textarea id="supplier" rows="5" maxlength="500" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="format" placeholder="WM-42 was $60, now $64."></textarea>
+        <p class="fine" id="format">Use one code and a dollar price per line. Try changing $104 to $84 or replacing HX-99 with PL-08.</p>
+      </div>
+      <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+      <div class="review">
+        <div class="flow-head">
+          <h3 id="review-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Catalog review</h3>
+          <button type="button" id="restart">Reset</button>
+        </div>
+        <div id="changes" role="group" aria-labelledby="review-title"></div>
+        <p class="fine" id="policy">Changes of 10% or more need your selection. Unknown codes stay on hold.</p>
+        <p class="sr-only" id="reading" role="status"></p>
+        <button class="btn" id="approve" type="button">Approve selected</button>
+        <a href="#contact" id="automate" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="footnote">
+      <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
+      <a href="#revenue" class="more">Try the revenue calculator <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+  </section>
   <section class="wrap block" id="products" aria-labelledby="products-title">
     <div class="panel product">
       <div>
@@ -78,11 +112,11 @@
       <div class="screens"><img src="app-panic-path-448.webp" width="448" height="974" alt="Don’t Panic path selection on iPhone" loading="lazy"><img src="grounding-menu-448.webp" width="448" height="974" alt="Grounding exercises on iPhone" loading="lazy"></div>
     </div>
   </section>
-  <section class="wrap block" id="demo" aria-labelledby="demo-title">
+  <section class="wrap block" id="revenue" aria-labelledby="revenue-title">
     <div class="panel demo">
       <div>
         <div class="eyebrow"><i></i>Interactive revenue demo</div>
-        <h2 id="demo-title">One campaign.<br>Three different totals.</h2>
+        <h2 id="revenue-title">One campaign.<br>Three different totals.</h2>
         <p>What did those leads actually pay? Adjust the unpaid balance and refunds to see how invoice totals translate into cash collected.</p>
         <p class="fine">Fictional data in USD. All invoices belong to the same group of customers. No fees or other adjustments.</p>
         <button id="download" class="more">Download sample CSV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
@@ -106,7 +140,7 @@
       <p>Start with the decision. First invoices tell an agency what an initial sale is worth. All invoices include follow-on work from those same customers. Net collections tell the operator how much money has come in after refunds.</p>
       <p>Keep the customer group and cutoff date the same. If the first invoices add up to $9,600 and the same customers book another $2,800 in invoiced work, the total is $12,400. With $800 still outstanding and $700 refunded, the business has collected $10,900 net.</p>
       <p>Show each total with its definition. List unassigned receipts separately, and avoid crediting the ad with every return visit without supporting evidence.</p>
-      <a class="more" href="#demo">Try the numbers <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <a class="more" href="#revenue">Try the numbers <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </details>
     <details><summary>How to choose the first workflow to automate</summary>
       <p>Find a task someone repeated last week. Ask them to walk through one normal example and one that went wrong. Write down what starts the task, which systems it touches, and who decides when it’s finished.</p>
@@ -144,6 +178,7 @@
   <div class="eyebrow"><i></i>Solutions</div>
   <h2 id="info-title"></h2><p id="info-copy"></p><h3>Example project</h3><p id="example"></p>
   <a href="#contact" class="btn">Discuss a project <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  <a class="more" href="#demo" id="example-link" hidden>Try the AI demo</a>
 </dialog>
 </body>
 </html>
