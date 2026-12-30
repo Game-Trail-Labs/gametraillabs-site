@@ -26,24 +26,61 @@ document.querySelectorAll('[data-topic]').forEach(link => {
   link.addEventListener('click', () => { select('#topic').value = link.dataset.topic; });
 });
 
-// No lead storage or email API. The visitor reviews and sends the draft.
-document.querySelectorAll('form.compose').forEach(form => {
-  const note = form.querySelector('textarea');
+// The form action also works without JavaScript. Only enhance forms with a POST target.
+document.querySelectorAll('form.compose[method="post"]').forEach(form => {
+  const note = form.elements.message;
+  const button = form.querySelector('button[type=submit]');
   const feedback = form.querySelector('[role=status]');
-  note.addEventListener('input', () => {
+  const endpoint = new URL(form.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+
+  function report(state, text) {
+    feedback.dataset.state = state;
+    feedback.textContent = text;
+  }
+
+  form.addEventListener('input', () => {
     note.setCustomValidity('');
-    feedback.textContent = '';
+    if (!button.disabled) report('', '');
   });
-  form.addEventListener('submit', event => {
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (button.disabled || form.elements._honey.value) return;
     if (!note.value.trim()) {
-      note.setCustomValidity('Please describe the project.');
+      note.setCustomValidity('Please enter a message.');
       note.reportValidity();
       return;
     }
-    const topic = form.querySelector('select')?.value || 'Agency report review';
-    const subject = encodeURIComponent('Project inquiry — ' + topic);
-    feedback.textContent = 'If your email app didn’t open, copy your message and email inquiries@gametraillabs.com. Nothing was sent from this page.';
-    window.location.href = 'mailto:inquiries@gametraillabs.com?subject=' + subject + '&body=' + encodeURIComponent(note.value.trim());
+    const data = new FormData(form);
+    data.set('message', note.value.trim());
+    const fields = [form.elements.email, note, form.elements.project_type, button].filter(Boolean);
+    fields.forEach(field => { field.disabled = true; });
+    report('sending', 'Sending your message…');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: data,
+        credentials: 'omit',
+        signal: controller.signal
+      });
+      const result = await response.json();
+      // FormSubmit may send string booleans. Never treat "false" or activation as success.
+      if (!response.ok || ![true,'true'].includes(result.success) ||
+          /activat|confirm your email/i.test(result.message || '')) {
+        report('error', 'We couldn’t send your message. Try again or email inquiries@gametraillabs.com directly.');
+        return;
+      }
+      form.reset();
+      report('sent', 'Thanks! Your message was submitted. We’ll reply by email.');
+    } catch {
+      report('error', 'We couldn’t confirm delivery. Your message is still here. You can also email inquiries@gametraillabs.com.');
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(field => { field.disabled = false; });
+    }
   });
 });
