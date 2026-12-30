@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
-  <meta name="description" content="Game Trail Labs builds custom software, integrates AI and connects business systems. Try interactive demos and explore our work.">
+  <meta name="description" content="See which tasks your business could automate. Estimate time saved and project costs, try interactive demos and explore custom software from Game Trail Labs.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
@@ -13,6 +13,7 @@
   <script defer src="leads.js"></script>
   <script defer src="examples.js"></script>
   <script defer src="studio.js"></script>
+  <script defer src="savings.js"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,6 +27,7 @@
     <a href="#home" class="brand"><img src="brand.webp" width="58" height="54" alt="">Game Trail Labs</a>
     <nav aria-label="Main" id="nav">
       <a href="#home">Home</a>
+      <a href="#savings">Savings</a>
       <a href="#solutions">Services</a>
       <a href="#demo">Interactive demos</a>
       <a href="#work">Our work</a>
@@ -41,11 +43,77 @@
     <div class="wrap">
       <div class="eyebrow"><i></i>AI integration &amp; automation</div>
       <h1 id="hero-title">Less manual work.<br><span>Better business decisions.</span></h1>
-      <p>We build custom software around the way your business works. We connect your data, automate routine tasks and integrate AI into the tools your team uses.</p>
+      <p>We build custom software and bring AI into the tools you already use. Spend less time on paperwork, answer customers faster and see what’s driving sales.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Discuss your project <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        <a class="btn glass" href="#demo"><svg aria-hidden="true"><use href="#controls"/></svg> Explore demos</a>
+        <a class="btn" href="#savings">Explore savings <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn glass" href="#contact">Discuss a project</a>
       </div>
+    </div>
+  </section>
+  <section class="wrap block" id="savings" aria-labelledby="savings-title">
+    <div class="eyebrow"><i></i>Time &amp; cost calculator</div>
+    <h2 id="savings-title">What could you automate?</h2>
+    <p>Pick a task your team repeats. Adjust the example to see how much time you could get back and what it’s worth.</p>
+    <div class="task-picker" role="group" aria-label="Select a task" hidden>
+      <button type="button" data-task="inquiries" aria-pressed="true">Customer inquiries</button>
+      <button type="button" data-task="booking">Scheduling</button>
+      <button type="button" data-task="reporting">Sales reports</button>
+      <button type="button" data-task="prices">Price updates</button>
+      <button type="button" data-task="orders">Order checks</button>
+      <button type="button" data-task="hiring">New hires</button>
+    </div>
+    <div class="value-panel">
+      <div class="task-story">
+        <h3 id="task-title">Reply to new customers faster</h3>
+        <div class="task-step"><strong>Today</strong><p id="task-before">You read each request, copy the details into a spreadsheet and write a reply from scratch.</p></div>
+        <div class="task-step"><strong>With automation</strong><p id="task-after">The request becomes a customer record. You check a draft that asks for any missing details, then send it.</p></div>
+        <a id="task-demo" class="more" href="#inquiries">See the inquiry demo <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <div id="time-controls" hidden>
+          <div class="value-heading"><strong>Use your numbers</strong><button id="restore-sample" type="button">Reset example</button></div>
+          <div class="estimate-inputs">
+            <label><span id="task-unit">Inquiries per month</span><input type="number" inputmode="numeric" id="volume" value="120" min="0" max="100000" required></label>
+            <label>Minutes per task now<input type="number" inputmode="decimal" id="before-min" value="12" min="0" max="10080" step="any" required></label>
+            <label>Minutes per task after<input type="number" inputmode="decimal" id="after-min" value="4" min="0" max="10080" step="any" required></label>
+          </div>
+          <p class="fine">Use your team’s monthly total. Allow time for any review you’ll still do.</p>
+        </div>
+      </div>
+      <div class="value-results">
+        <div class="eyebrow">Illustrative estimate · USD</div>
+        <div id="estimate-output" aria-live="polite" aria-atomic="true">
+          <p class="time-back"><strong id="time-saved">16 hours</strong> <span class="time-label">back each month</span></p>
+          <div class="time-row"><span>Today</span><div><i id="bar-now"></i></div><b id="hours-now">24 hrs</b></div>
+          <div class="time-row"><span>After</span><div><i id="bar-after"></i></div><b id="hours-after">8 hrs</b></div>
+          <dl class="value-totals">
+            <div><dt>Monthly value of time saved</dt><dd id="monthly-value">$560</dd></div>
+            <div><dt>Estimated time to break even</dt><dd id="payback">6.5 months</dd></div>
+            <div><dt>First-year value after costs</dt><dd id="net-year">$2,520</dd></div>
+            <div><dt>First-year return (ROI)</dt><dd id="return-rate">60%</dd></div>
+          </dl>
+        </div>
+        <p id="value-error" role="alert" hidden></p>
+        <details class="cost-assumptions">
+          <summary id="cost-toggle">How we calculate this</summary>
+          <div class="estimate-inputs" id="cost-controls" hidden>
+            <label>Hourly cost ($)<input type="number" inputmode="decimal" id="rate" value="35" min="0" max="10000" step="any" required></label>
+            <label>Setup cost ($)<input type="number" inputmode="decimal" id="setup" value="3000" min="0" max="1000000" step="any" required></label>
+            <label>Monthly cost ($)<input type="number" inputmode="decimal" id="running" value="100" min="0" max="100000" step="any" required></label>
+          </div>
+          <p class="fine">We multiply the time saved by your hourly cost. Break-even is the setup cost divided by that monthly value after running costs. First-year return is the value left after all costs divided by the total cost for 12 months.</p>
+          <p class="fine">This assumes steady volume for a full year. Freed time can help you take on more work. Cash savings depend on whether your spending falls.</p>
+        </details>
+        <p class="fine" id="assumption-line">Example costs of $35/hour, $3,000 upfront and $100/month. Figures are illustrative. Time saved may not reduce expenses.</p>
+        <a class="btn" id="discuss-task" href="#contact">Discuss this task <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="published">
+      <h3>What have other businesses saved?</h3>
+      <p>Results reported by other software providers. These companies are not Game Trail Labs clients.</p>
+      <ul>
+        <li><strong>3+ hours back each week</strong>Orchard automated lead updates across its sales and marketing tools. <a href="https://zapier.com/customer-stories/orchard">Read the Zapier story ↗</a></li>
+        <li><strong>90 minutes back per report</strong>OTM cut client reporting time from three hours to an hour and a half. <a href="https://agencyanalytics.com/company/customers/vallene-kailburn">Read the AgencyAnalytics story ↗</a></li>
+        <li><strong>65% less onboarding time</strong>Bookbot cut setup for temporary hires from over an hour to 21 minutes. <a href="https://www.make.com/success-stories/make-helps-bookbot-cut-employee-onboarding-time">Read the Make story ↗</a></li>
+      </ul>
     </div>
   </section>
   <section class="wrap block" id="solutions" aria-labelledby="solutions-title">
@@ -253,13 +321,6 @@
       </div>
     </div>
   </section>
-  <section class="wrap block" id="experience" aria-labelledby="experience-title">
-    <div class="experience">
-      <div><div class="eyebrow"><i></i>Our background</div><h2 id="experience-title">Built with enterprise experience.</h2></div>
-      <div><p>Our experience spans enterprise AI adoption, cloud infrastructure, software delivery and systems integration. We bring those practices to businesses of every size.</p>
-      <p>We plan for the parts that matter after launch. Who can access the data? What happens when a system goes offline? How does your team take over?</p></div>
-    </div>
-  </section>
   <section class="wrap block" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Our work</h2>
     <div class="panel product">
@@ -272,10 +333,17 @@
       <div class="screens"><img src="app-panic-path-448.webp" loading="lazy" width="448" height="974" alt="Don’t Panic path selection on iPhone"><img loading="lazy" src="grounding-menu-448.webp" width="448" height="974" alt="Grounding exercises on iPhone"></div>
     </div>
   </section>
+  <section class="wrap block" id="experience" aria-labelledby="experience-title">
+    <div class="experience">
+      <div><div class="eyebrow"><i></i>Our background</div><h2 id="experience-title">Built with enterprise experience.</h2></div>
+      <div><p>Our experience spans enterprise AI adoption, cloud infrastructure, software delivery and systems integration. We bring those practices to businesses of every size.</p>
+      <p>We plan for the parts that matter after launch. Who can access the data? What happens when a system goes offline? How does your team take over?</p></div>
+    </div>
+  </section>
   <section class="wrap block notices" id="process" aria-labelledby="process-title">
     <h2 id="process-title">How we work</h2>
     <div class="checks">
-      <div><small>01 / Discovery</small><h3>Start with a real task</h3><p>Tell us where work slows down. We check what your current tools can do and agree on one example that a solution needs to handle.</p></div>
+      <div><small>01 / Discovery</small><h3>Start with a real task</h3><p>Tell us where work slows down. We check what your tools can already do and estimate how much time a change could save.</p></div>
       <div><small>02 / Scope</small><h3>Define success together</h3><p>We put the scope, price, timeline and handoff in writing. Before development we agree on data access, approvals and how to test the result.</p></div>
       <div><small>03 / Development</small><h3>Build and test</h3><p>We start with sample data, share a working version and test it with you. We check common cases and exceptions, including what happens when a connection fails.</p></div>
       <div><small>04 / Launch</small><h3>Hand it over</h3><p>We help your team launch, document how to run the software and show you how to handle exceptions. Ongoing support is available by separate agreement.</p></div>
@@ -283,6 +351,9 @@
   </section>
   <section class="wrap block notices" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Frequently asked questions</h2>
+    <details><summary>How do I know if automation is worth it?</summary>
+      <p>Time one task for a week, including corrections and follow-up. <a class="text-link" href="#savings">Estimate the payoff</a> using that baseline. In a free review, we’ll check whether a change to your existing tools could solve the problem before recommending a custom build.</p>
+    </details>
     <details id="fees"><summary>How much does a project cost?</summary>
       <p>Most custom development projects start at $3,000 USD. After a free initial review, we’ll send a written proposal with the scope, deliverables, timeline and price. We’ll flag any ongoing software costs before you commit.</p>
     </details>
@@ -326,6 +397,11 @@
         </select>
         <label for="description">What would you like to change?</label>
         <textarea id="description" name="message" aria-describedby="project-notice" rows="4" maxlength="850" required placeholder="We’d like to…"></textarea>
+        <div id="estimate-share" hidden>
+          <label><input type="checkbox" id="include-estimate" autocomplete="off" aria-describedby="estimate-summary"> Include my estimate with this message</label>
+          <p class="fine" id="estimate-summary"></p>
+          <input type="hidden" name="estimate" id="estimate-data" disabled>
+        </div>
         <p class="fine" id="project-notice">Leave out sensitive information. FormSubmit delivers your message and stores it for 30 days.</p>
         <button class="btn" type="submit">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
         <div role="status" class="feedback"></div>
