@@ -34,7 +34,7 @@ const solutions = {
   ai: [
     'We add AI search, document analysis and drafting to the tools your team already uses. You choose which sources the assistant can read and who reviews its work.',
     'A support assistant finds the relevant warranty terms, links to the original policy and drafts a reply for a team member to check.',
-    '#demo', 'Try the assistant'
+    '#demo', 'Explore sample questions'
   ],
   auto: [
     'We map the steps in a recurring process, set up rules for routine work and send exceptions to the right person.',
@@ -101,7 +101,6 @@ const rules = policy.textContent;
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const formatPrice = cents => cents === null ? '—' : money.format(cents/100);
 const reading = select('#reading');
-let sample = 0;
 let rows = [];
 let decision = new Set();
 
@@ -122,7 +121,6 @@ function part(parent, tag, content, className) {
 
 function renderChanges(done) {
   changes.replaceChildren();
-  if (!rows.length) part(changes,'p','Enter a price above or choose the next sample.','fine');
   rows.forEach((row,i) => {
     const chosen = decision.has(i);
     const item = part(changes, !done && row.eligible ? 'label' : 'div', '', 'item');
@@ -153,20 +151,26 @@ function renderChanges(done) {
   });
 }
 
-function review(keepSelections = false) {
-  const previous = new Map();
-  if (keepSelections && !approve.hidden) {
-    rows.forEach((row,i) => {
-      if (row.eligible) previous.set(row.sku, {price:row.next,selected:decision.has(i)});
-    });
+// Render a complete scenario immediately, including the selected button.
+function presets(selector, initial, render) {
+  const buttons = [...document.querySelectorAll(selector + ' button')];
+  function choose(index) {
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+    render(buttons[index],index);
   }
-  rows = pricing.analyze(supplier.value);
+  buttons.forEach((button,i) => button.addEventListener('click', () => choose(i)));
+  choose(initial);
+  return () => choose(initial);
+}
+
+function loadSample(button,index) {
+  const documentText = pricing.samples[index];
+  supplier.textContent = documentText;
+  select('#document-type').textContent = index === 1 ? 'Invoice #408 · Unit prices' : 'Email · ' + button.textContent;
+  rows = pricing.analyze(documentText);
   decision = new Set();
   rows.forEach((row,i) => {
-    if (!row.eligible) return;
-    const prior = previous.get(row.sku);
-    const selected = prior && prior.price === row.next ? prior.selected : !row.flagged;
-    if (selected) decision.add(i);
+    if (row.eligible && !row.flagged) decision.add(i);
   });
   select('#review-title').lastChild.textContent = 'Catalog review';
   policy.textContent = rules;
@@ -176,33 +180,19 @@ function review(keepSelections = false) {
   updateCount();
 }
 
-function loadSample(index) {
-  sample = index;
-  supplier.value = pricing.samples[index];
-  select('#document-type').textContent = index === 1 ? 'Invoice #408 · Unit prices' : 'Email · Price notice';
-  select('#format').textContent = 'Use one code and a dollar price per line. ' + [
-    'Try changing $104 to $84 or replacing HX-99 with PL-08.',
-    'Try changing the price of PL-08 to $10.40.',
-    'Try replacing “price pending” with “is now $82.”'
-  ][index];
-  review();
-}
-
-supplier.addEventListener('input', () => review(true));
-select('#sample').addEventListener('click', () => loadSample((sample+1)%pricing.samples.length));
-select('#restart').addEventListener('click', () => loadSample(0));
+const resetPricing = presets('#documents',0,loadSample);
+select('#restart').addEventListener('click', resetPricing);
 approve.addEventListener('click', () => {
   if (!decision.size) return;
   renderChanges(true);
   select('#review-title').lastChild.textContent = 'Sample catalog updated';
-  policy.textContent = decision.size + ' of ' + rows.length + ' lines updated in this demo. Edit the email to start another review.';
+  policy.textContent = decision.size + ' of ' + rows.length + ' lines updated in this demo. Select a sample to start another review.';
   reading.textContent = policy.textContent;
   approve.hidden = true;
   automate.hidden = false;
   automate.focus({preventScroll:true});
 });
 automate.addEventListener('click', () => { select('#topic').value = 'Workflow automation'; });
-loadSample(0);
 
 // Keep demo state when switching between examples. Hash links also let us
 // point clients to a specific example without opening the entire catalog.
@@ -219,31 +209,18 @@ function showDemo() {
 window.addEventListener('hashchange',showDemo);
 showDemo();
 
-const question = select('#question');
-const suggestions = [...document.querySelectorAll('.questions button')];
-function answerQuery(query) {
-  const result = examples.search(query);
-  question.value = query;
-  for (const b of suggestions) b.setAttribute('aria-pressed', String(b.textContent === query));
-  select('#policy-answer').textContent = result?.answer ||
-    'I couldn’t identify a single policy. Try asking about returns, rush shipping or warranties separately.';
-  select('#citation').hidden = !result;
-  select('#source-title').textContent = result?.source || '';
-  select('#source-text').textContent = result?.excerpt || '';
-}
-suggestions.forEach(b => b.addEventListener('click', () => answerQuery(b.textContent)));
-select('#ask').addEventListener('submit', e => {e.preventDefault(); answerQuery(question.value.trim());});
-select('#reset-policy').addEventListener('click', () => answerQuery(suggestions[0].textContent));
-answerQuery(suggestions[0].textContent);
+presets('.questions',0,button => {
+  const result = examples.policies[button.dataset.policy];
+  select('#policy-answer').textContent = result.answer;
+  select('#source-title').textContent = result.source;
+  select('#source-text').textContent = result.excerpt;
+});
 
 const currency = value => '$' + value.toLocaleString('en-US');
-const units = select('#units');
 const approveOrder = select('#order-approve');
-function renderOrder(approved) {
-  const qty = units.valueAsNumber;
+function renderOrder(qty,approved) {
   const {short,austin,dallas,amount} = examples.plan(qty);
   const committed = approved && !short;
-  select('#unit-total').textContent = qty;
   select('#local-stock').textContent = (8 - (committed ? austin : 0)) + ' available';
   select('#remote-stock').textContent = (6 - (committed ? dallas : 0)) + ' available';
   select('#crm-state').textContent = committed ? 'Reserved' : 'Pending';
@@ -258,10 +235,12 @@ function renderOrder(approved) {
   approveOrder.disabled = Boolean(short || committed);
   approveOrder.textContent = short ? 'Insufficient stock' : committed ? 'Plan approved' : 'Approve plan';
 }
-units.addEventListener('input', () => renderOrder(false));
-approveOrder.addEventListener('click', () => renderOrder(true));
-select('#order-reset').addEventListener('click', () => {units.value = 12; renderOrder(false);});
-renderOrder(false);
+const resetOrder = presets('#units',1,button => {
+  const quantity = Number(button.dataset.units);
+  renderOrder(quantity,false);
+  approveOrder.onclick = () => renderOrder(quantity,true);
+});
+select('#order-reset').addEventListener('click',resetOrder);
 
 const roleField = select('#hire-role');
 const locationField = select('#hire-location');
@@ -314,72 +293,33 @@ dashboard();
 const inquiry = select('#inquiry');
 const reply = select('#reply');
 const accept = select('#accept');
-const redraft = select('#redraft');
 const leadCta = select('#lead-cta');
 const badge = select('#lead-badge');
 const feedback = select('#lead-status');
-let currentLead;
-let draftSource;
-let customized = false;
-
-function leadStatus() {
-  const stale = customized && draftSource !== inquiry.value;
-  const ready = currentLead.canApprove && !stale && Boolean(reply.value.trim());
-  badge.textContent = ready ? 'Ready for review' : 'Needs attention';
-  badge.className = ready ? 'ready' : 'flag';
-  feedback.textContent = stale ? 'Message changed. Regenerate to replace your edited draft.' :
-    !reply.value.trim() && currentLead.canApprove ? 'Enter a reply or regenerate the draft.' : currentLead.status;
-  accept.hidden = false;
-  accept.disabled = !ready;
-  leadCta.hidden = true;
-  redraft.hidden = !customized;
-}
-
-function generateReply() {
-  customized = false;
-  draftSource = inquiry.value;
-  reply.value = currentLead.draft;
-  leadStatus();
-}
-
-function readInquiry() {
-  currentLead = leads.analyze(inquiry.value);
+function chooseInquiry(button,index) {
+  const message = leads.samples[index].text;
+  inquiry.textContent = message;
+  const currentLead = leads.analyze(message);
   for (const field of ['name','contact','service','when']) {
     const output = select('#lead-'+field);
     output.textContent = currentLead[field] || (field === 'service' ? 'Check request' : 'Not provided');
     output.classList.toggle('flag',!currentLead[field]);
   }
-  if (!customized) generateReply();
-  else leadStatus();
+  reply.textContent = currentLead.draft;
+  feedback.textContent = currentLead.status;
+  badge.textContent = currentLead.canApprove ? 'Ready for review' : 'Missing contact';
+  badge.className = currentLead.canApprove ? 'ready' : 'flag';
+  accept.hidden = !currentLead.canApprove;
+  leadCta.hidden = true;
 }
 
-function chooseInquiry(index) {
-  for (const [i,button] of [...select('#scenarios').children].entries()) {
-    button.setAttribute('aria-pressed',String(i === index));
-  }
-  inquiry.value = leads.samples[index].text;
-  select('#lead-hint').textContent = leads.samples[index].hint;
-  customized = false;
-  readInquiry();
-}
-leads.samples.forEach((sample,i) => {
-  const button = part(select('#scenarios'),'button',sample.label);
-  button.type = 'button';
-  button.addEventListener('click', () => chooseInquiry(i));
+leads.samples.forEach(sample => {
+  part(select('#scenarios'),'button',sample.label).type = 'button';
 });
-select('#lead-reset').addEventListener('click',() => chooseInquiry(3));
-inquiry.addEventListener('input',readInquiry);
-reply.addEventListener('input',() => {
-  customized = reply.value !== currentLead.draft;
-  if (!customized) draftSource = inquiry.value;
-  leadStatus();
-});
-redraft.addEventListener('click',() => {
-  generateReply();
-  reply.focus();
-});
+const resetInquiry = presets('#scenarios',3,chooseInquiry);
+select('#lead-reset').addEventListener('click',resetInquiry);
 accept.addEventListener('click',() => {
-  if (accept.disabled) return;
+  if (accept.hidden) return;
   badge.textContent = 'Approved';
   feedback.textContent = 'Draft approved in this demo. No message was sent.';
   accept.hidden = true;
@@ -387,4 +327,3 @@ accept.addEventListener('click',() => {
   leadCta.focus({preventScroll:true});
 });
 leadCta.addEventListener('click',() => { select('#topic').value = 'AI integration'; });
-chooseInquiry(3);

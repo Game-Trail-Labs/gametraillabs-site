@@ -92,8 +92,8 @@
   </section>
   <section class="wrap block" id="demo" aria-labelledby="demos-title">
     <div class="eyebrow"><i></i>Interactive demos</div>
-    <h2 id="demos-title">Try a workflow</h2>
-    <p>Explore six simulations with fictional data. Everything runs in your browser. Nothing is uploaded or sent.</p>
+    <h2 id="demos-title">Explore a workflow</h2>
+    <p>Choose a demo, then pick a sample scenario to see how it works. All six use fictional data.</p>
     <div class="switcher" role="group" aria-label="Choose a demo">
       <a href="#demo" aria-current="true" aria-controls="knowledge">Knowledge assistant</a>
       <a href="#operations" aria-controls="orders">Operations agent</a>
@@ -106,19 +106,15 @@
     <span class="anchor" id="dashboard"></span><span class="anchor" id="inquiries"></span><span class="anchor" id="pricing"></span>
     <div id="knowledge">
       <h3>Find an answer in the company handbook</h3>
-      <p>Pick a question or ask your own about the sample policies. Check the passage behind the answer.</p>
+      <p>Select a question to see the answer and the handbook passage that supports it.</p>
       <div class="workflow">
         <div class="mail">
-          <div class="flow-head"><h4>Ask the assistant</h4><button type="button" id="reset-policy">Reset</button></div>
-          <div class="questions" role="group" aria-label="Example questions">
-            <button type="button">Can I return an opened item?</button>
-            <button type="button">Who approves rush shipping?</button>
-            <button type="button">How long is the warranty?</button>
+          <div class="flow-head"><h4>Sample questions</h4></div>
+          <div class="questions" role="group" aria-label="Sample questions">
+            <button type="button" data-policy="returns">Can I return an opened item?</button>
+            <button type="button" data-policy="shipping">Who approves rush shipping?</button>
+            <button type="button" data-policy="warranty">How long is the warranty?</button>
           </div>
-          <form id="ask"><label for="question">Your question</label>
-            <input type="text" id="question" autocomplete="off" maxlength="150" required placeholder="Ask about a sample policy">
-            <button class="btn" type="submit">Find answer <svg aria-hidden="true"><use href="#arr"/></svg></button>
-          </form>
         </div>
         <div class="review" aria-live="polite">
           <div class="eyebrow"><i></i>Handbook answer</div>
@@ -126,7 +122,7 @@
           <div class="evidence" id="citation"><strong id="source-title"></strong><p id="source-text"></p></div>
         </div>
       </div>
-      <div class="footnote"><p class="fine">This example matches keywords to three sample policies and shows a prepared answer.</p><a class="more" href="#contact" data-topic="AI integration">Discuss an assistant <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <div class="footnote"><p class="fine">Each question shows a prepared answer from a sample policy.</p><a class="more" href="#contact" data-topic="AI integration">Discuss an assistant <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
     </div>
     <div id="orders" hidden>
       <h3>Resolve an order before it ships late</h3>
@@ -135,15 +131,18 @@
         <div class="mail">
           <div class="flow-head"><h4>Order #1048</h4><button id="order-reset">Reset</button></div>
           <p class="fine">Northline Design · $80 per unit · Ships today</p>
-          <label for="units">Units ordered <output id="unit-total" for="units"></output></label>
-          <input type="range" id="units" min="1" max="20" value="12">
+          <div class="presets" id="units" role="group" aria-label="Units ordered">
+            <button type="button" data-units="6">6 units</button>
+            <button type="button" data-units="12">12 units</button>
+            <button type="button" data-units="18">18 units</button>
+          </div>
           <dl class="records"><div><dt>Inventory · Austin</dt><dd id="local-stock"></dd></div><div><dt>Inventory · Dallas</dt><dd id="remote-stock"></dd></div><div><dt>CRM status</dt><dd id="crm-state"></dd></div><div><dt>Accounting</dt><dd id="billing-state"></dd></div></dl>
         </div>
         <div class="review">
           <div class="eyebrow"><i></i>Operations agent</div>
           <div aria-live="polite"><p class="answer" id="decision"></p><p id="reason"></p></div>
           <button class="btn" id="order-approve">Approve plan</button>
-          <p class="fine">Change the quantity to test a shortage. Each change starts a new simulation.</p>
+          <p class="fine">Choose 18 units to see how the agent handles a shortage.</p>
         </div>
       </div>
       <div class="footnote"><p class="fine">A fixed set of rules simulates an agent checking inventory, sales and billing.</p><a class="more" href="#contact" data-topic="AI agents">Discuss an agent <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
@@ -185,18 +184,15 @@
     </div>
     <div id="intake" hidden>
       <h3 id="lead-title">From first inquiry to a reply ready for review</h3>
-      <p>Choose a sample or edit the message. See which details come through and what the reply asks next.</p>
+      <p>Choose a customer message to see the details it contains and review a suggested reply.</p>
       <div class="workflow">
         <div class="mail">
           <div class="flow-head">
             <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Customer message</h3>
             <button id="lead-reset" type="button">Reset</button>
           </div>
-          <div id="scenarios" role="group" aria-label="Example inquiries"></div>
-          <label for="inquiry" class="sr-only">Edit customer inquiry</label>
-          <textarea id="inquiry" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="700" rows="5" aria-describedby="lead-hint" placeholder="Try a sample request for training, catering or installation."></textarea>
-          <p class="fine" id="lead-hint"></p>
-          <p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Use fictional details. This demo runs in your browser.</p>
+          <div class="presets" id="scenarios" role="group" aria-label="Example inquiries"></div>
+          <blockquote id="inquiry" class="sample-text"></blockquote>
         </div>
         <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
         <div class="review">
@@ -210,8 +206,8 @@
             <div><dt>Service</dt><dd id="lead-service"></dd></div>
             <div><dt>Requested time</dt><dd id="lead-when"></dd></div>
           </dl>
-          <div class="draft-label"><label for="reply">Draft reply</label><button type="button" id="redraft" hidden>Regenerate</button></div>
-          <textarea id="reply" rows="4" spellcheck="false" autocomplete="off" maxlength="900" aria-describedby="lead-status" placeholder="A suggested reply will appear here for supported requests."></textarea>
+          <h4 class="draft-label">Draft reply</h4>
+          <p id="reply" class="sample-text"></p>
           <p class="fine" role="status" id="lead-status"></p>
           <button class="btn" type="button" id="accept">Approve draft</button>
           <a href="#contact" id="lead-cta" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
@@ -224,17 +220,19 @@
     </div>
     <div id="price-demo" hidden>
       <h3 id="demo-title">Extract prices from a supplier document</h3>
-      <p>Edit a sample email or invoice. Check the extracted item codes and prices before updating the catalog.</p>
+      <p>Choose a sample document, then review the proposed price changes and approve the ones you want.</p>
       <div class="workflow">
         <div class="mail">
           <div class="flow-head">
             <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier document</h3>
-            <button id="sample" type="button">Next sample <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          </div>
+          <div class="presets" id="documents" role="group" aria-label="Sample documents">
+            <button type="button">Price notice</button>
+            <button type="button">Invoice</button>
+            <button type="button">Partial update</button>
           </div>
           <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small id="document-type">Updated equipment pricing</small></div></div>
-          <label class="sr-only" for="supplier">Edit sample supplier document</label>
-          <textarea id="supplier" rows="5" maxlength="500" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="format" placeholder="WM-42 was $60, now $64."></textarea>
-          <p class="fine" id="format">Use one code and a dollar price per line. Try changing $104 to $84 or replacing HX-99 with PL-08.</p>
+          <blockquote class="sample-text" id="supplier"></blockquote>
         </div>
         <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
         <div class="review">
@@ -293,7 +291,7 @@
     </details>
     <details><summary>How do you handle our data?</summary>
       <p>We start with fictional examples or column names. If we need real records, we agree on the minimum fields, access, transfer and deletion. We ask before using client data with any external AI provider.</p>
-      <p>These demos use fictional examples and run in your browser. They don’t send your entries to us.</p>
+      <p>The demos run in your browser using fictional data. No messages, orders or updates are sent.</p>
     </details>
     <details><summary>Does every project need AI?</summary>
       <p>No. We use rules for predictable steps like matching identifiers or calculating totals. AI can help when the work involves interpreting text, searching documents or preparing drafts for review.</p>

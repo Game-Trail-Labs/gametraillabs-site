@@ -2,13 +2,26 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
-const {search,plan,tasks,report} = require('../examples.js');
+const {policies,plan,tasks,report} = require('../examples.js');
 
-test('handbook cites a single topic and holds unknown or mixed questions', () => {
-  assert.match(search('Who approves rush shipping?').source,/Dispatch/);
-  assert.match(search('opened items').answer,/30 days/);
-  assert.match(search('warranty').excerpt,/one year/);
-  for (const q of ['','payroll','returns and shipping']) assert.equal(search(q),null);
+test('the demo section only offers preset scenarios and review controls', () => {
+  const page = readFileSync(join(__dirname,'..','index.html'),'utf8');
+  const demo = page.split('id="demo"')[1].split('</section>')[0];
+  assert.doesNotMatch(demo,/<(?:input|textarea|form)\b|contenteditable|ask your own|edit the message/i);
+  assert.match(page,/<textarea id="description"/);
+  const questions = [...demo.matchAll(/data-policy="(\w+)"/g)].map(m => m[1]);
+  assert.deepEqual(questions,Object.keys(policies));
+  for (const key of questions) {
+    const {answer,source,excerpt} = policies[key];
+    assert.ok(answer && source && excerpt);
+  }
+  assert.match(policies.shipping.source,/Dispatch/);
+  assert.match(policies.returns.answer,/30 days/);
+  assert.match(policies.warranty.excerpt,/one year/);
+  const documents = demo.split('id="documents"')[1].split('</div>')[0];
+  assert.equal(documents.match(/<button /g).length,require('../pricing.js').samples.length);
+  const orders = [...demo.matchAll(/data-units="(\d+)"/g)].map(m => plan(Number(m[1])));
+  assert.ok(orders.some(o => !o.dallas) && orders.some(o => o.dallas && !o.short) && orders.some(o => o.short));
 });
 
 test('order approvals never reserve more than is available', () => {

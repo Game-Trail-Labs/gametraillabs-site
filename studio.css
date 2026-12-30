@@ -222,8 +222,6 @@ body:has(dialog[open]){overflow:hidden}
 .sender>span,.bridge,.tick,.dash{display:grid;place-items:center;border-radius:50%;background:#382239;color:#ffb58e;font-weight:bold}
 .sender>span{width:42px;height:42px;font-size:14px}
 .workflow small{display:block;color:var(--dim);font-size:13px}
-#supplier{padding:18px;line-height:1.95;font-size:16px;color:#f4efff;background:#0c0915;border-color:#574165}
-#supplier:focus{outline:2px solid var(--warm);outline-offset:1px}
 .bridge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #634455;width:44px;height:44px;background:#29192e;box-shadow:0 6px 20px #06041599}
 #changes{margin-top:12px;max-height:355px;overflow:auto}
 .item{margin:0;line-height:1.45;padding:10px 0;border-bottom:1px solid #ffffff14;font-size:15px;gap:13px}
@@ -249,7 +247,6 @@ label.item:hover{background:#ffffff05}
   .review{border-radius:0 0 20px 20px;border:0;border-top:1px solid #40314b}
   .bridge{display:none}
   .footnote{display:block}
-  #supplier{line-height:1.6;height:150px}
 }
 @media(max-width:540px){
   #demo h2{font-size:30px}
@@ -263,7 +260,6 @@ label.item:hover{background:#ffffff05}
   .item{gap:8px}
   .item .prices{font-size:13px}
   .workflow .fine{font-size:13px;margin-top:10px}
-  #supplier{padding:11px;height:176px}
   #example-link{margin-left:0;display:flex}
 }
 @media(max-width:380px){
@@ -275,62 +271,49 @@ label.item:hover{background:#ffffff05}
 
 #demo{position:relative}
 #pricing{position:absolute;top:0;left:0}
-.switcher,#scenarios,.draft-label,.local{display:flex;align-items:center}
-.draft-label{justify-content:space-between}
+.switcher,.presets{display:flex;align-items:center}
 .switcher{background:#141020;border-radius:13px;padding:4px;border:1px solid #3a2b49}
 .switcher a{padding:9px 17px;border-radius:9px;font-size:14px;font-weight:bold;color:var(--dim);text-align:center}
 .switcher a[aria-current]{color:#1c0f1f;background:linear-gradient(110deg,#ffb673,#ff8389)}
 #demo h2+p{font-size:17px}
 #intake .workflow{margin-top:24px}
 #intake .mail,#intake .review{padding-block:clamp(21px,2vw,32px)}
-#scenarios{gap:8px;margin:18px 0 15px;flex-wrap:wrap}
-#scenarios button{border-radius:9px;padding:8px 12px;border:1px solid #463752;color:#cec4d9;font-size:14px}
-#scenarios button[aria-pressed=true]{color:#ffc299;background:#452538;border-color:#bc6d66}
-#scenarios button:hover,.switcher a:not([aria-current]):hover{background-color:#31203d;color:white}
-#inquiry,#reply{line-height:1.55;padding:14px 16px;resize:vertical;font-size:16px}
-#inquiry{min-height:168px}
-#reply{font-size:15px;min-height:115px;padding:11px 13px}
-#lead-hint{color:#d7cde0}
-.local{gap:9px;font-size:13px;color:#b4a7c6;margin-top:26px}
-.local svg{width:16px;color:#cfa6f9}
+.sample-text{margin:0;padding:2px 0 2px 16px;border-left:3px solid var(--warm);white-space:pre-line;overflow-wrap:anywhere}
+.workflow .sample-text{color:#f4efff;font-size:16px;line-height:1.65}
+#supplier{font-variant-numeric:tabular-nums;line-height:1.95}
+.draft-label{margin:18px 0 9px;font-size:16px}
+#reply{border-color:#b797fe;font-size:15px}
+.presets{gap:8px;margin:18px 0 15px;flex-wrap:wrap}
+.presets button{min-height:40px;border-radius:9px;padding:8px 12px;border:1px solid #463752;color:#cec4d9;font-size:14px}
+.presets button[aria-pressed=true]{color:#ffc299;background:#452538;border-color:#bc6d66}
+.presets button:not([aria-pressed=true]):hover,.switcher a:not([aria-current]):hover{background-color:#31203d;color:white}
 #fields{margin:6px 0 12px}
 #fields div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
 #fields dt{flex:none;color:#bdb6cb}
 #fields dd{margin:0;text-align:right;overflow-wrap:anywhere}
 #lead-badge{font-size:13px;line-height:1.3;text-align:right}
 #lead-badge:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 6px 2px 0}
-.draft-label{margin:14px 0 7px}
-.draft-label label{margin:0;font-weight:bold}
-#redraft{font-size:14px;color:#d3b5f6}
 #lead-status{margin-top:9px;font-size:13px}
 #intake .btn{margin-top:12px}
 @media(max-width:920px){
   #intake .workflow{grid-template-columns:1fr}
   #intake .mail,#intake .review{padding-block:20px}
-  #inquiry{min-height:130px}
-  .local{margin-top:12px}
-  #reply{font-size:16px}
 }
 @media(max-width:740px){
   .switcher{width:100%}
   .switcher a{flex:1 0 auto;padding:11px 4px;font-size:13px}
   #demo h2+p{font-size:16px}
-  #scenarios{gap:6px;margin:12px 0}
-  #scenarios button{padding:8px 9px;font-size:13px}
+  .presets{gap:6px;margin:12px 0}
+  .presets button{padding:8px 9px;font-size:13px}
   #fields div{font-size:14px}
-  #inquiry{min-height:170px;padding:12px}
-  #reply{min-height:180px}
 }
 @media(max-width:420px){
-  #scenarios button{padding:8px 6px;font-size:12px}
+  .presets button{padding:8px 6px;font-size:12px}
   #lead-badge{font-size:12px}
-  #inquiry{min-height:195px}
-  #reply{min-height:210px}
 }
 @media(max-width:355px){
-  #scenarios{gap:4px}
-  #scenarios button{padding-inline:4px;font-size:11.5px}
-  #inquiry,#reply{min-height:235px}
+  .presets{gap:4px}
+  .presets button{padding-inline:4px;font-size:11.5px}
 }
 
 /* Service pages */
@@ -448,15 +431,12 @@ nav{gap:clamp(18px,2.05vw,35px)}
 .questions{display:grid;margin-top:12px;gap:6px}
 .questions button{border-radius:8px;border:1px solid #483751;text-align:left;padding:10px 14px;color:#d6cce3;font-size:15px}
 .questions button:hover,.questions button[aria-pressed=true]{color:#ffc299;background:#452538;border-color:#bc6d66}
-#question{background:#0b0914;cursor:text;width:100%;border-radius:9px;padding:12px 14px;border:1px solid #554767}
-#ask .btn,#hire-start{margin-top:16px;min-height:45px;padding-block:12px}
+#hire-start{margin-top:16px;min-height:45px;padding-block:12px}
 .answer{font-size:clamp(20px,1.7vw,27px);line-height:1.36;color:#faf8ff;letter-spacing:-.03em;margin:21px 0 14px;font-weight:700}
 .evidence{margin:25px 0 0;padding:16px 20px;border-left:3px solid #b797fe;background:#3420495c;border-radius:0 12px 12px 0}
 .evidence strong{color:#d9baff;font-size:15px}
 .evidence p,.review p.evidence{font-size:15px;line-height:1.55}
 .evidence p{margin-top:8px}
-#units{margin:2px 0 10px}
-#unit-total{font-size:24px;color:var(--warm);font-weight:bold}
 .records{margin:0}
 .records div,.steps li{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff17}
 .records dt{color:var(--dim)}
@@ -517,4 +497,3 @@ nav a,.contact{white-space:nowrap}
   .flow-head h4{font-size:17px}
   .review .eyebrow{font-size:9px}
 }
-#ask label{margin-top:16px}

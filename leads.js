@@ -6,28 +6,23 @@ const leads = (() => {
   const samples = [
     {
       label:'TV mounting',
-      text:'Hi, I’m Maya Chen. Can you give me a quote to mount a 65-inch TV above our fireplace? Friday afternoon works best. You can text me at (210) 555-0142.',
-      hint:'Try removing “Friday afternoon” to see the reply ask about timing.'
+      text:'Hi, I’m Maya Chen. Can you give me a quote to mount a 65-inch TV above our fireplace? Friday afternoon works best. You can text me at (210) 555-0142.'
     },
     {
       label:'Cleaning',
-      text:'This is Jordan Lee. We’re moving out of a three-bedroom house next week. How much would a deep clean cost? Email jordan@example.com.',
-      hint:'Try deleting the email address to see what stops the reply.'
+      text:'This is Jordan Lee. We’re moving out of a three-bedroom house next week. How much would a deep clean cost? Email jordan@example.com.'
     },
     {
       label:'Lawn care',
-      text:'My name is Sam Ortiz. Do you offer weekly lawn mowing and edging? I’d like to start on Monday morning.',
-      hint:'Try adding “Call me at 512-555-0136” to complete the lead.'
+      text:'My name is Sam Ortiz. Do you offer weekly lawn mowing and edging? I’d like to start on Monday morning.'
     },
     {
       label:'Team training',
-      text:'Hi, I’m Alex Lee. Can you run a software training session for our new hires next week? Email alex@example.com.',
-      hint:'Change “next week” to “Tuesday morning” and check the draft.'
+      text:'Hi, I’m Alex Lee. Can you run a software training session for our new hires next week? Email alex@example.com.'
     },
     {
       label:'Event catering',
-      text:'This is Casey Park. Could you cater our conference on Friday? My email is casey@example.com.',
-      hint:'Try adding a phone number to see how conflicting contact options are handled.'
+      text:'This is Casey Park. Could you cater our conference on Friday? My email is casey@example.com.'
     }
   ];
 
@@ -103,10 +98,10 @@ const leads = (() => {
       'Could you send a photo of the wall and the model of your mount?' : service?.question;
     const schedule = when ? 'We’ll check availability for ' + when + '.' : 'What day and time work best for you?';
     const draft = text && !needsReview ? [greeting, 'thanks for reaching out!',schedule,question].join(' ') : '';
-    const status = !text ? 'Enter a sample inquiry to start.' :
+    const status = !text ? 'Choose a sample inquiry.' :
       needsReview ? 'Review the request manually before drafting a reply.' :
-      !contact ? 'Add an email or phone number to the inquiry to continue.' :
-      contacts.length > 1 ? 'Choose one contact method in the inquiry to continue.' :
+      !contact ? 'Reply on hold. The customer didn’t provide a phone number or email address.' :
+      contacts.length > 1 ? 'Reply on hold until a contact method is confirmed.' :
       'Review the draft before approval. Nothing will be sent.';
     return {name,contact,when,service:service?.service || '',draft,status,
       canApprove:Boolean(draft && contacts.length===1)};
