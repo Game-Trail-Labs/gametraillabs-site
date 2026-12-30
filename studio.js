@@ -43,7 +43,7 @@ const solutions = {
   ],
   apps: [
     'We design, build and maintain software for your team and your customers.',
-    'We built Don’t Panic, an iPhone app that guides people through breathing and grounding exercises during a panic attack.',
+    'We built Don’t Panic for iPhone, pairing step-by-step support during panic attacks with guided recovery programs and a library of meditations.',
     '#work', 'See our work →'
   ],
   data: [

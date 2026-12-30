@@ -40,8 +40,10 @@ test('custom software points to a short iOS portfolio entry with a direct app li
   assert.ok(script.includes("'#work', 'See our work"));
   for (const page of [home,read('products.html')]) {
     assert.match(page,/href="https:\/\/dont-panic-app\.com\/">Visit the Don’t Panic website/);
+    assert.match(page,/guided recovery programs/);
     assert.match(page,/breathing and grounding exercises/);
     assert.doesNotMatch(page,/Behind the app|case study|app-study|build-title/i);
   }
+  assert.match(script,/guided recovery programs/);
   assert.doesNotMatch(script,/app-study/);
 });
