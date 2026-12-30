@@ -43,8 +43,8 @@ const solutions = {
   ],
   apps: [
     'We design, build and maintain software for your team and your customers.',
-    'We built and published Don’t Panic, an iOS app with guided exercises, iCloud sync, progress charts and subscriptions.',
-    select('#app-study').getAttribute('href'), 'See our work →'
+    'We built Don’t Panic, an iPhone app that guides people through breathing and grounding exercises during a panic attack.',
+    '#work', 'See our work →'
   ],
   data: [
     'We combine records from separate tools, check for duplicates and agree on what each metric means. Your team can trace the numbers back to the underlying records.',

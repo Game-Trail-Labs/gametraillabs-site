@@ -30,14 +30,18 @@ test('open-ended inquiries and calls to action use valid topics', () => {
   }
 });
 
-test('custom software highlights native iOS and points to the in-house case study', () => {
+test('custom software points to a short iOS portfolio entry with a direct app link', () => {
   const card = home.split('data-info="apps"')[1].split('</button>')[0];
   assert.match(card,/Custom software &amp; apps/);
   assert.match(card,/native iOS apps/);
   const capabilities = home.split('<ul id="app-services" hidden>')[1].split('</ul>')[0];
   assert.match(capabilities,/iPhone and iPad/);
   assert.match(capabilities,/App Store publishing/);
-  assert.match(home,/href="products\.html" id="app-study"/);
-  assert.match(read('products.html'),/Building Don’t Panic for iOS/);
-  assert.ok(script.includes("select('#app-study').getAttribute('href'), 'See our work"));
+  assert.ok(script.includes("'#work', 'See our work"));
+  for (const page of [home,read('products.html')]) {
+    assert.match(page,/href="https:\/\/dont-panic-app\.com\/">Visit the Don’t Panic website/);
+    assert.match(page,/breathing and grounding exercises/);
+    assert.doesNotMatch(page,/Behind the app|case study|app-study|build-title/i);
+  }
+  assert.doesNotMatch(script,/app-study/);
 });
