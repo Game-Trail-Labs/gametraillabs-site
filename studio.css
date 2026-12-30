@@ -544,14 +544,7 @@ nav a,.contact{white-space:nowrap}
 .cost-assumptions summary:after{color:inherit;font-size:21px}
 #cost-controls{margin-top:12px}
 #discuss-task{margin-top:20px;min-height:46px;padding:12px 20px}
-.published{padding:clamp(28px,3vw,46px) 0;border-bottom:1px solid var(--line)}
-.published h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em}
-.published p{margin-top:8px;font-size:14px}
-.published ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:3%;padding:0;margin:22px 0 0}
-.published li{font-size:15px;color:#d4cbe0;display:flex;flex-direction:column;align-items:flex-start;padding-left:18px;border-left:2px solid #a781d2}
-.published strong{font-size:clamp(18px,1.6vw,23px);color:#fff;line-height:1.2;letter-spacing:-.03em;margin-bottom:8px}
-.published a,.text-link{color:#ffb695;text-decoration:underline;text-underline-offset:4px}
-.published a{margin-top:auto;padding-top:12px;font-size:14px}
+.text-link{color:#ffb695;text-decoration:underline;text-underline-offset:4px}
 #estimate-share label{justify-content:flex-start}
 #estimate-share input{accent-color:#ffad88;width:18px;height:18px;flex:none;margin:0}
 #estimate-summary{margin-top:4px}
@@ -568,8 +561,6 @@ nav a,.contact{white-space:nowrap}
 @media(max-width:900px){
   .value-panel{grid-template-columns:minmax(0,1fr)}
   .value-results{border-left:0;border-top:1px solid #40314b}
-  .published ul{grid-template-columns:1fr;gap:22px}
-  .published a{padding-top:5px}
 }
 @media(max-width:600px){
   .task-picker{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 12px}
