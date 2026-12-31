@@ -7,37 +7,37 @@ const savings = (() => {
       title: 'Reply to new customers faster',
       before: 'You read each request, copy the details into a spreadsheet and write a reply from scratch.',
       after: 'The request becomes a customer record. You check a draft that asks for any missing details, then send it.',
-      unit: 'Inquiries', sample: [120,12,4], demo: ['#inquiries','See the inquiry demo']
+      unit: 'Inquiries', sample: [120,12,4], demo: '#inquiries'
     },
     booking: {
       title: 'Book a job without typing it twice',
       before: 'After a customer agrees to a time, you retype the address and job details into your calendar and send a reminder.',
       after: 'Confirm the appointment once. The job details fill the calendar entry and a reminder goes out at the time you choose.',
-      unit: 'Bookings', sample: [60,10,3]
+      unit: 'Bookings', sample: [60,10,3], demo: '#scheduling'
     },
     reporting: {
       title: 'Start the week with the numbers ready',
       before: 'You export orders, combine spreadsheets and check totals before every sales meeting.',
       after: 'Sales and refunds flow into one report. You review unusual changes and decide where to focus.',
-      unit: 'Reports', sample: [4,180,30], demo: ['#dashboard','Explore the sales dashboard']
+      unit: 'Reports', sample: [4,180,30], demo: '#dashboard'
     },
     prices: {
       title: 'Catch price changes before you quote',
       before: 'You compare supplier price lists line by line and copy new prices into your catalog.',
       after: 'Software matches item codes and highlights price jumps. You approve updates and check any unfamiliar items.',
-      unit: 'Price lists', sample: [16,60,15], demo: ['#pricing','Try the pricing demo']
+      unit: 'Price lists', sample: [16,60,15], demo: '#pricing'
     },
     orders: {
       title: 'Spot a shortage before promising delivery',
       before: 'You check stock at each location, update the order and copy the total into a draft invoice.',
       after: 'Software checks both locations and proposes a shipping plan. You approve it or put the order on hold.',
-      unit: 'Orders', sample: [240,7,2], demo: ['#operations','Try the order demo']
+      unit: 'Orders', sample: [240,7,2], demo: '#operations'
     },
     hiring: {
       title: 'Get new hires ready for day one',
       before: 'You email several people to arrange paperwork, equipment and account access, then chase each update.',
       after: 'An accepted offer starts a checklist for the role. Each person gets their tasks and a manager approves access.',
-      unit: 'New hires', sample: [3,90,25], demo: ['#onboarding','Try the onboarding demo']
+      unit: 'New hires', sample: [3,90,25], demo: '#onboarding'
     }
   };
   const defaults = [35,3000,100];
@@ -124,9 +124,8 @@ const savings = (() => {
       text('task-after',active.after);
       text('task-unit',active.unit+' per month');
       const demo=get('task-demo');
-      const [href,label]=active.demo || ['#contact','Discuss scheduling'];
-      demo.href=href;
-      demo.firstChild.textContent=label+' ';
+      demo.href=active.demo;
+      demo.hidden=false;
       const preset=reset ? active.sample.concat(defaults) : active.sample;
       preset.forEach((v,i)=>{fields[i].value=v;});
       refresh();
@@ -144,7 +143,6 @@ const savings = (() => {
       data.value=data.disabled?'':summary;
     });
     get('discuss-task').addEventListener('click',startInquiry);
-    get('task-demo').addEventListener('click',()=>{if(!active.demo) startInquiry();});
     get('project').addEventListener('reset',()=>{
       data.disabled=true;
       data.value='';

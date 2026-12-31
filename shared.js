@@ -41,6 +41,35 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
     report('error', 'This form is unavailable. ' + fallback);
     return;
   }
+  // The deferred widget script runs after this one. Allow narrow phones to fit the check.
+  if (widget.clientWidth > 0 && widget.clientWidth < 300) widget.dataset.size = 'compact';
+  // Each page has one contact form. Never store a token or retry a submission automatically.
+  const help = form.querySelector('.verification-help');
+  const retry = help.querySelector('button');
+  const helpText = help.querySelector('p');
+  function offerRetry(text) {
+    helpText.textContent = text;
+    help.hidden = false;
+  }
+  window.verificationError = code => {
+    const ref = /^\d{6}$/.test(String(code)) ? ' (code ' + code + ')' : '';
+    offerRetry('Verification failed' + ref + '. Your draft is still here. Try again or open this page in Safari or Chrome.');
+    return true;
+  };
+  window.verificationTimeout = () => offerRetry('Verification timed out. Try again without leaving the page.');
+  window.verificationReady = () => {
+    help.hidden = true;
+    if (feedback.dataset.state === 'verification') report('', '');
+  };
+  retry.addEventListener('click', () => {
+    if (!window.turnstile) {
+      offerRetry('The spam check didn’t load. Open this page in Safari or Chrome, or email us directly.');
+      return;
+    }
+    help.hidden = true;
+    report('', '');
+    window.turnstile.reset(widget);
+  });
   button.disabled = false;
   form.addEventListener('input', () => {
     note.setCustomValidity('');
@@ -56,7 +85,7 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
     }
     const data = new URLSearchParams(new FormData(form));
     if (!data.get('cf-turnstile-response')) {
-      report('error', 'Please complete the spam check first. ' + fallback);
+      if (help.hidden) offerRetry('Please complete the spam check. If it won’t load, try again or email us directly.');
       return;
     }
     data.set('message', note.value.trim());
@@ -78,9 +107,15 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
           403: 'Please complete the new spam check and try again.',
           429: 'Please wait one minute before trying again.'
         };
+        if (response.status === 403) {
+          report('verification', errors[403]);
+          offerRetry('Your draft is still here. If verification keeps failing, email us directly.');
+          return;
+        }
         report('error', (errors[response.status] || 'We couldn’t send your message. Please try again.') + ' ' + fallback);
         return;
       }
+      help.hidden = true;
       form.reset();
       report('sent', 'Thanks! Your message was submitted. We’ll reply by email.');
     } catch {

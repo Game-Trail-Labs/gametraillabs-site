@@ -31,22 +31,26 @@ for (const path of ['index.html','agencies.html']) {
   });
 }
 
-function scenario(fetch) {
+function scenario(fetch, width=450) {
+  const widget={clientWidth:width,dataset:{size:"flexible"}};
   const listeners = {};
   const button = {}, feedback = {dataset:{}};
   const message = {value:'  My project  ',setCustomValidity(){},reportValidity(){}};
+  const retry={addEventListener(k,f){this[k]=f;}},helpText={};
+  const help={hidden:true,querySelector:s=>s==='button'?retry:helpText};
+  const win={turnstile:{reset(){resets++}}};
   const form = {
     action, elements:{'cf-turnstile-response':{value:'token'},message,email:{value:'visitor@example.com'},_honey:{value:''}},
-    querySelector:s=>s.startsWith('button')?button:s.startsWith('#')?null:feedback,
+    querySelector:s=>s==='.cf-turnstile'?widget:s==='.verification-help'?help:s.startsWith('button')?button:s.startsWith('#')?null:feedback,
     addEventListener:(event,fn)=>{listeners[event]=fn;},
     reset(){message.value='';}
   };
   const stub = {addEventListener(){}};
   const document = {...stub,querySelector:()=>stub,querySelectorAll:s=>s.startsWith('form.compose')?[form]:[]};
   let resets=0;
-  runInNewContext(shared,{document,fetch,URL,URLSearchParams,window:{turnstile:{reset(){resets++}}},AbortController,setTimeout,clearTimeout,
+  runInNewContext(shared,{document,fetch,URL,URLSearchParams,window:win,AbortController,setTimeout,clearTimeout,
     FormData:class extends Map {constructor(f){super(Object.entries(f.elements).map(([k,v])=>[k,v.value]));}}});
-  return {resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
+  return {widget,help,helpText,win,retry,resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
 }
 
 test('send once, trim the message, and reset only after confirmed success', async () => {
@@ -99,5 +103,40 @@ test('missing Turnstile token preserves the draft and offers direct email',async
   await s.submit();
   assert.equal(sent,0);
   assert.ok(s.message.value);
-  assert.match(s.feedback.textContent,/spam check.*inquiries@/);
+  assert.equal(s.help.hidden,false);
+  assert.match(s.helpText.textContent,/spam check.*email/);
+});
+
+test('verification recovery never clears the draft or sends a message on retry',async()=>{
+  let sends=0;
+  const s=scenario(async()=>{sends++;return {ok:false,status:403,json:async()=>({success:false})};});
+  s.win.verificationError('600010');
+  assert.equal(s.help.hidden,false);
+  assert.match(s.helpText.textContent,/600010/);
+  s.retry.click();
+  assert.equal(s.resets(),1);
+  assert.equal(sends,0);
+  s.win.verificationTimeout();
+  assert.match(s.helpText.textContent,/timed out/);
+  s.win.verificationReady();
+  assert.ok(s.help.hidden);
+  await s.submit();
+  assert.equal(s.help.hidden,false);
+  assert.equal(sends,1);
+  assert.ok(s.message.value);
+  delete s.win.turnstile;
+  s.retry.click();
+  assert.match(s.helpText.textContent,/didn’t load/);
+  assert.equal(sends,1);
+});
+
+test('narrow widgets select compact mode before Cloudflare renders',()=>{
+  assert.equal(scenario(()=>{},260).widget.dataset.size,'compact');
+  assert.equal(scenario(()=>{},370).widget.dataset.size,'flexible');
+  for (const path of ['index.html','agencies.html']) {
+    const h=read(path);
+    assert.ok(h.indexOf('src="shared.js') < h.indexOf('src="https://challenges.cloudflare.com'));
+    assert.match(h,/data-error-callback="verificationError"/);
+    assert.match(h,/class="verification-help" hidden[\s\S]*Retry verification[\s\S]*mailto:inquiries@/);
+  }
 });

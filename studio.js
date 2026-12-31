@@ -62,7 +62,7 @@ const solutions = {
     '#operations', 'Try the agent'
   ]
 };
-const dialog = select('dialog');
+const dialog = select('dialog[aria-labelledby="info-title"]');
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', () => {
     const [copy, example, link, label] = solutions[card.dataset.info];
@@ -194,20 +194,51 @@ approve.addEventListener('click', () => {
 });
 automate.addEventListener('click', () => { select('#topic').value = 'Workflow automation'; });
 
-// Keep demo state when switching between examples. Hash links also let us
-// point clients to a specific example without opening the entire catalog.
-function showDemo() {
-  const links = [...document.querySelectorAll('.switcher a')];
-  const active = links.find(link => link.hash === (location.hash || '#demo'));
-  if (!active) return;
-  for (const link of links) {
-    document.getElementById(link.getAttribute('aria-controls')).hidden = link !== active;
-    if (link === active) link.setAttribute('aria-current','true');
-    else link.removeAttribute('aria-current');
-  }
+// A task opens just its own example, without moving the calculator underneath.
+const preview = select('#demo');
+const panels = [...preview.querySelectorAll('[data-example]')];
+function openExample(hash) {
+  const active = panels.find(panel => '#' + panel.dataset.example === hash);
+  if (!active) return false;
+  for (const panel of panels) panel.hidden = panel !== active;
+  preview.setAttribute('aria-label', active.querySelector('h3').textContent);
+  if (!preview.open) preview.showModal();
+  preview.scrollTop = 0;
+  return true;
 }
-window.addEventListener('hashchange',showDemo);
-showDemo();
+for (const link of [select('#task-demo'), select('#example-link')]) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (openExample(link.hash)) event.preventDefault();
+  });
+}
+select('#dismiss-example').addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => {
+  if (event.target.closest('a[href="#contact"]')) preview.close();
+  if (event.target !== preview) return;
+  const box = preview.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) preview.close();
+});
+// Previously shared example links still open the matching scenario.
+function followExample() {
+  if (!openExample(location.hash) && preview.open) preview.close();
+}
+preview.addEventListener('close', () => {
+  if (panels.some(panel => '#' + panel.dataset.example === location.hash)) {
+    history.replaceState(history.state, '', location.pathname + location.search + '#savings');
+    select('#savings').scrollIntoView();
+  }
+});
+window.addEventListener('hashchange', followExample);
+followExample();
+
+presets('#visit-times', 0, button => {
+  const start = button.textContent;
+  select('#visit-slot').textContent = 'Tuesday, ' + start + ' – ' + button.dataset.end;
+  select('#visit-note').textContent = 'Hi Jamie, your TV and soundbar installation is tomorrow at ' +
+    start + '. Please reply if you need to reschedule.';
+});
 
 presets('.questions',0,button => {
   const result = examples.policies[button.dataset.policy];

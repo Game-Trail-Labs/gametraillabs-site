@@ -4,9 +4,9 @@ const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
 const {policies,plan,tasks,report} = require('../examples.js');
 
-test('the demo section only offers preset scenarios and review controls', () => {
+test('the example dialog only offers preset scenarios and review controls', () => {
   const page = readFileSync(join(__dirname,'..','index.html'),'utf8');
-  const demo = page.split('id="demo"')[1].split('</section>')[0];
+  const demo = page.split('id="demo"')[1].split('</dialog>')[0];
   assert.doesNotMatch(demo,/<(?:input|textarea|form)\b|contenteditable|ask your own|edit the message/i);
   assert.match(page,/<textarea id="description"/);
   const questions = [...demo.matchAll(/data-policy="(\w+)"/g)].map(m => m[1]);
@@ -48,11 +48,16 @@ test('dashboard reconciles every channel and preserves negative trends', () => {
   assert.deepEqual(report('all').values,[40000,45200,47700]);
 });
 
-test('all six demo controls have unique panels and working anchors', () => {
+test('each task opens its own hidden example and old links remain available', () => {
   const page=readFileSync(join(__dirname,'..','index.html'),'utf8');
-  const links=[...page.matchAll(/<a href="#(\w+)"[^>]*aria-controls="([\w-]+)"/g)];
-  for (const i of [1,2]) {
-    assert.equal(new Set(links.map(m=>m[i])).size,6);
-    for(const m of links) assert.ok(page.includes('id="'+m[i]+'"'));
-  }
+  const demo=page.split('<dialog id="demo"')[1].split('</dialog>')[0];
+  assert.doesNotMatch(page,/class="switcher"|Explore a workflow/);
+  assert.match(page,/id="task-demo".*aria-haspopup="dialog".*See it in action/);
+  const taskLinks=Object.values(require('../savings.js').tasks).map(task=>task.demo.slice(1));
+  assert.equal(new Set(taskLinks).size,6);
+  const links=['demo',...taskLinks];
+  assert.deepEqual([...demo.matchAll(/data-example="(\w+)" hidden/g)].map(m=>m[1]).sort(),links.sort());
+  for(const id of links) assert.ok(page.includes('id="'+id+'"'));
+  assert.match(demo,/id="dismiss-example"/);
+  assert.ok(demo.includes('id="visit-times"'));
 });

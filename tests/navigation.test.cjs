@@ -27,8 +27,8 @@ test('fixed-fee agency offer is separate from general project pricing', () => {
   assert.match(read('index.html'),/<details id="fees">[\s\S]*?\$3,000 USD/);
   for (const page of pages) {
     const nav = read(page).match(/<nav\b[\s\S]*?<\/nav>/)[0];
-    assert.doesNotMatch(nav,/Pricing|For agencies|Products/);
-    for (const title of ['Home','Services','Interactive demos','Our work','How we work']) {
+    assert.doesNotMatch(nav,/Pricing|For agencies|Products|Interactive demos|#demo/);
+    for (const title of ['Home','Services','Our work','How we work']) {
       assert.ok(nav.includes('>'+title+'<'));
     }
   }

@@ -34,7 +34,7 @@ test('all task examples have outputs and valid destinations, including a low-vol
   const list=Object.values(tasks);
   for(const task of list) {
     assert.ok(estimate([...task.sample,...defaults]).hours>0);
-    if(task.demo) assert.ok(page.includes('id="'+task.demo[0].slice(1)+'"'));
+    assert.ok(page.includes('data-example="'+task.demo.slice(1)+'"'));
   }
   assert.ok(list.some(t=>estimate([...t.sample,...defaults]).net<0));
   assert.match(page,/name="estimate" id="estimate-data" disabled/);
@@ -61,7 +61,7 @@ test('changing tasks resets time, preserves costs and updates demo links',()=>{
   for (const b of buttons) {
     b.click();
     assert.equal(ids['task-title'].textContent,tasks[b.dataset.task].title);
-    assert.equal(ids['task-demo'].href,tasks[b.dataset.task].demo?.[0]||'#contact');
+    assert.equal(ids['task-demo'].href,tasks[b.dataset.task].demo);
     assert.equal(ids.setup.value,'7000');
   }
   ids['restore-sample'].click();

@@ -7,14 +7,14 @@
   <meta name="description" content="See which tasks your business could automate. Estimate time saved and project costs, try interactive demos and explore custom software from Game Trail Labs.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="shared.js?v=cf-contact-1"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <link rel="stylesheet" href="studio.css?v=examples-2">
+  <script defer src="shared.js?v=cf-contact-2"></script>
   <script defer src="pricing.js"></script>
   <script defer src="leads.js"></script>
   <script defer src="examples.js"></script>
-  <script defer src="studio.js"></script>
-  <script defer src="savings.js"></script>
+  <script defer src="studio.js?v=examples-2"></script>
+  <script defer src="savings.js?v=examples-2"></script>
+  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,7 +30,6 @@
       <a href="#home">Home</a>
       <a href="#savings">Savings</a>
       <a href="#solutions">Services</a>
-      <a href="#demo">Interactive demos</a>
       <a href="#work">Our work</a>
       <a href="#process">How we work</a>
     </nav>
@@ -68,7 +67,7 @@
         <h3 id="task-title">Reply to new customers faster</h3>
         <div class="task-step"><strong>Today</strong><p id="task-before">You read each request, copy the details into a spreadsheet and write a reply from scratch.</p></div>
         <div class="task-step"><strong>With automation</strong><p id="task-after">The request becomes a customer record. You check a draft that asks for any missing details, then send it.</p></div>
-        <a id="task-demo" class="more" href="#inquiries">See the inquiry demo <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a id="task-demo" class="more" href="#inquiries" aria-haspopup="dialog" aria-controls="demo" hidden>See it in action <svg aria-hidden="true"><use href="#arr"/></svg></a>
         <div id="time-controls" hidden>
           <div class="value-heading"><strong>Use your numbers</strong><button id="restore-sample" type="button">Reset example</button></div>
           <div class="estimate-inputs">
@@ -149,169 +148,6 @@
       </button>
     </div>
     <a href="#contact" class="more" data-topic="Not sure yet">Have another idea? Tell us about it <svg aria-hidden="true"><use href="#arr"/></svg></a>
-  </section>
-  <section class="wrap block" id="demo" aria-labelledby="demos-title">
-    <div class="eyebrow"><i></i>Interactive demos</div>
-    <h2 id="demos-title">Explore a workflow</h2>
-    <p>Choose a demo, then pick a sample scenario to see how it works. All six use fictional data.</p>
-    <div class="switcher" role="group" aria-label="Choose a demo">
-      <a href="#demo" aria-current="true" aria-controls="knowledge">Knowledge assistant</a>
-      <a href="#operations" aria-controls="orders">Operations agent</a>
-      <a href="#onboarding" aria-controls="hire">Onboarding</a>
-      <a href="#dashboard" aria-controls="metrics">Business dashboard</a>
-      <a href="#inquiries" aria-controls="intake">Customer inquiries</a>
-      <a href="#pricing" aria-controls="price-demo">Supplier pricing</a>
-    </div>
-    <span class="anchor" id="operations"></span><span class="anchor" id="onboarding"></span>
-    <span class="anchor" id="dashboard"></span><span class="anchor" id="inquiries"></span><span class="anchor" id="pricing"></span>
-    <div id="knowledge">
-      <h3>Find an answer in the company handbook</h3>
-      <p>Select a question to see the answer and the handbook passage that supports it.</p>
-      <div class="workflow">
-        <div class="mail">
-          <div class="flow-head"><h4>Sample questions</h4></div>
-          <div class="questions" role="group" aria-label="Sample questions">
-            <button type="button" data-policy="returns">Can I return an opened item?</button>
-            <button type="button" data-policy="shipping">Who approves rush shipping?</button>
-            <button type="button" data-policy="warranty">How long is the warranty?</button>
-          </div>
-        </div>
-        <div class="review" aria-live="polite">
-          <div class="eyebrow"><i></i>Handbook answer</div>
-          <p class="answer" id="policy-answer"></p>
-          <div class="evidence" id="citation"><strong id="source-title"></strong><p id="source-text"></p></div>
-        </div>
-      </div>
-      <div class="footnote"><p class="fine">Each question shows a prepared answer from a sample policy.</p><a class="more" href="#contact" data-topic="AI integration">Discuss an assistant <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-    </div>
-    <div id="orders" hidden>
-      <h3>Resolve an order before it ships late</h3>
-      <p>Compare stock across locations, review the agent’s plan and decide whether to update three systems.</p>
-      <div class="workflow">
-        <div class="mail">
-          <div class="flow-head"><h4>Order #1048</h4><button id="order-reset">Reset</button></div>
-          <p class="fine">Northline Design · $80 per unit · Ships today</p>
-          <div class="presets" id="units" role="group" aria-label="Units ordered">
-            <button type="button" data-units="6">6 units</button>
-            <button type="button" data-units="12">12 units</button>
-            <button type="button" data-units="18">18 units</button>
-          </div>
-          <dl class="records"><div><dt>Inventory · Austin</dt><dd id="local-stock"></dd></div><div><dt>Inventory · Dallas</dt><dd id="remote-stock"></dd></div><div><dt>CRM status</dt><dd id="crm-state"></dd></div><div><dt>Accounting</dt><dd id="billing-state"></dd></div></dl>
-        </div>
-        <div class="review">
-          <div class="eyebrow"><i></i>Operations agent</div>
-          <div aria-live="polite"><p class="answer" id="decision"></p><p id="reason"></p></div>
-          <button class="btn" id="order-approve">Approve plan</button>
-          <p class="fine">Choose 18 units to see how the agent handles a shortage.</p>
-        </div>
-      </div>
-      <div class="footnote"><p class="fine">A fixed set of rules simulates an agent checking inventory, sales and billing.</p><a class="more" href="#contact" data-topic="AI agents">Discuss an agent <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-    </div>
-    <div id="hire" hidden>
-      <h3>Turn an accepted offer into a first-day plan</h3>
-      <p>Choose a role and work location. See which tasks can start immediately and which need approval.</p>
-      <div class="workflow">
-        <div class="mail">
-          <div class="flow-head"><h4>New hire · Riley Chen</h4><button id="hire-reset">Reset</button></div>
-          <label for="hire-role">Department</label><select id="hire-role"><option value="sales">Sales</option><option value="design">Design</option><option value="finance">Finance</option></select>
-          <label for="hire-location">Work location</label><select id="hire-location"><option value="remote">Remote</option><option value="office">Office</option></select>
-          <button class="btn" id="hire-start">Start onboarding</button>
-        </div>
-        <div class="review">
-          <div class="eyebrow"><i></i>Onboarding checklist</div>
-          <div aria-live="polite"><p class="answer" id="hire-phase"></p><ol class="steps" id="checklist"></ol></div>
-          <button class="btn" id="hire-approve" hidden>Approve access request</button>
-        </div>
-      </div>
-      <a class="more" href="#contact" data-topic="Workflow automation">Discuss a workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
-    </div>
-    <div id="metrics" hidden>
-      <h3>Spot a change in your sales mix</h3>
-      <p>Compare three months of sales across channels. Select a channel to see what changed.</p>
-      <div class="workflow">
-        <div class="mail">
-          <label for="channel">Sales channel</label>
-          <select id="channel"><option value="all">All channels</option><option value="online">Online</option><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select>
-          <div id="sales-chart"></div>
-        </div>
-        <div class="review" aria-live="polite">
-          <div class="eyebrow"><i></i>Quarter in review</div>
-          <p class="answer" id="sales-total"></p><p id="sales-trend"></p>
-          <p id="sales-insight" class="evidence"></p>
-        </div>
-      </div>
-      <div class="footnote"><p class="fine">This simulation uses calculated totals and a template to summarize the trend.</p><a class="more" href="#contact" data-topic="Data &amp; analytics">Discuss your data <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-    </div>
-    <div id="intake" hidden>
-      <h3 id="lead-title">From first inquiry to a reply ready for review</h3>
-      <p>Choose a customer message to see the details it contains and review a suggested reply.</p>
-      <div class="workflow">
-        <div class="mail">
-          <div class="flow-head">
-            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Customer message</h3>
-            <button id="lead-reset" type="button">Reset</button>
-          </div>
-          <div class="presets" id="scenarios" role="group" aria-label="Example inquiries"></div>
-          <blockquote id="inquiry" class="sample-text"></blockquote>
-        </div>
-        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
-        <div class="review">
-          <div class="flow-head">
-            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Lead details</h3>
-            <span id="lead-badge"></span>
-          </div>
-          <dl id="fields">
-            <div><dt>Customer</dt><dd id="lead-name"></dd></div>
-            <div><dt>Contact</dt><dd id="lead-contact"></dd></div>
-            <div><dt>Service</dt><dd id="lead-service"></dd></div>
-            <div><dt>Requested time</dt><dd id="lead-when"></dd></div>
-          </dl>
-          <h4 class="draft-label">Draft reply</h4>
-          <p id="reply" class="sample-text"></p>
-          <p class="fine" role="status" id="lead-status"></p>
-          <button class="btn" type="button" id="accept">Approve draft</button>
-          <a href="#contact" id="lead-cta" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        </div>
-      </div>
-      <div class="footnote">
-        <p class="fine">A small model identifies the service. Rules extract contact details and timing, then a template drafts the reply.</p>
-        <a href="#pricing" class="more">Try supplier pricing <svg aria-hidden="true"><use href="#arr"/></svg></a>
-      </div>
-    </div>
-    <div id="price-demo" hidden>
-      <h3 id="demo-title">Extract prices from a supplier document</h3>
-      <p>Choose a sample document, then review the proposed price changes and approve the ones you want.</p>
-      <div class="workflow">
-        <div class="mail">
-          <div class="flow-head">
-            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier document</h3>
-          </div>
-          <div class="presets" id="documents" role="group" aria-label="Sample documents">
-            <button type="button">Price notice</button>
-            <button type="button">Invoice</button>
-            <button type="button">Partial update</button>
-          </div>
-          <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small id="document-type">Updated equipment pricing</small></div></div>
-          <blockquote class="sample-text" id="supplier"></blockquote>
-        </div>
-        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
-        <div class="review">
-          <div class="flow-head">
-            <h3 id="review-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Catalog review</h3>
-            <button type="button" id="restart">Reset</button>
-          </div>
-          <div id="changes" role="group" aria-labelledby="review-title"></div>
-          <p class="fine" id="policy">Changes of 10% or more need your selection. Unknown codes stay on hold.</p>
-          <p class="sr-only" id="reading" role="status"></p>
-          <button class="btn" id="approve" type="button">Approve selected</button>
-          <a href="#contact" id="automate" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
-        </div>
-      </div>
-      <div class="footnote">
-        <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
-        <a href="#contact" data-topic="Systems integration" class="more">Discuss an integration <svg aria-hidden="true"><use href="#arr"/></svg></a>
-      </div>
-    </div>
   </section>
   <section class="wrap block" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Our work</h2>
@@ -394,7 +230,12 @@
           <input type="hidden" name="estimate" id="estimate-data" disabled>
         </div>
         <p class="fine" id="project-notice">Leave out sensitive information. Cloudflare checks for spam and sends your inquiry to our Gmail inbox so we can reply.</p>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHKRlwIO_UEIIA3A" data-action="project" data-theme="dark" data-size="flexible"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHKRlwIO_UEIIA3A" data-action="project" data-theme="dark" data-size="flexible" data-error-callback="verificationError" data-timeout-callback="verificationTimeout" data-callback="verificationReady"></div>
+        <div class="verification-help" hidden>
+          <p role="status"></p>
+          <button type="button" class="text-link">Retry verification</button>
+          <a class="text-link" href="mailto:inquiries@gametraillabs.com">Email us directly</a>
+        </div>
         <noscript>Please email us directly using the link above. The form requires JavaScript.</noscript>
         <button class="btn" type="submit" disabled>Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
         <div role="status" class="feedback"></div>
@@ -419,6 +260,185 @@
   <h3>Example project</h3><p id="service-example"></p>
   <a href="#contact" class="btn">Discuss a project <svg aria-hidden="true"><use href="#arr"/></svg></a>
   <a class="more" href="#demo" id="example-link" hidden>Explore an example</a>
+</dialog>
+<dialog id="demo" aria-label="Workflow example">
+    <div class="example-bar">
+      <span class="eyebrow"><i></i>Example · Fictional data</span>
+      <button type="button" id="dismiss-example" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <span hidden id="operations"></span><span hidden id="onboarding"></span>
+    <span hidden id="dashboard"></span><span hidden id="inquiries"></span>
+    <span hidden id="pricing"></span><span hidden id="scheduling"></span>
+    <div id="knowledge" data-example="demo" hidden>
+      <h3>Find an answer in the company handbook</h3>
+      <p>Select a question to see the answer and the handbook passage that supports it.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>Sample questions</h4></div>
+          <div class="questions" role="group" aria-label="Sample questions">
+            <button type="button" data-policy="returns">Can I return an opened item?</button>
+            <button type="button" data-policy="shipping">Who approves rush shipping?</button>
+            <button type="button" data-policy="warranty">How long is the warranty?</button>
+          </div>
+        </div>
+        <div class="review" aria-live="polite">
+          <div class="eyebrow"><i></i>Handbook answer</div>
+          <p class="answer" id="policy-answer"></p>
+          <div class="evidence" id="citation"><strong id="source-title"></strong><p id="source-text"></p></div>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">Each question shows a prepared answer from a sample policy.</p><a class="more" href="#contact" data-topic="AI integration">Discuss an assistant <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="orders" data-example="operations" hidden>
+      <h3>Resolve an order before it ships late</h3>
+      <p>Compare stock across locations, review the agent’s plan and decide whether to update three systems.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>Order #1048</h4><button id="order-reset">Reset</button></div>
+          <p class="fine">Northline Design · $80 per unit · Ships today</p>
+          <div class="presets" id="units" role="group" aria-label="Units ordered">
+            <button type="button" data-units="6">6 units</button>
+            <button type="button" data-units="12">12 units</button>
+            <button type="button" data-units="18">18 units</button>
+          </div>
+          <dl class="records"><div><dt>Inventory · Austin</dt><dd id="local-stock"></dd></div><div><dt>Inventory · Dallas</dt><dd id="remote-stock"></dd></div><div><dt>CRM status</dt><dd id="crm-state"></dd></div><div><dt>Accounting</dt><dd id="billing-state"></dd></div></dl>
+        </div>
+        <div class="review">
+          <div class="eyebrow"><i></i>Operations agent</div>
+          <div aria-live="polite"><p class="answer" id="decision"></p><p id="reason"></p></div>
+          <button class="btn" id="order-approve">Approve plan</button>
+          <p class="fine">Choose 18 units to see how the agent handles a shortage.</p>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">A fixed set of rules simulates an agent checking inventory, sales and billing.</p><a class="more" href="#contact" data-topic="AI agents">Discuss an agent <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="hire" data-example="onboarding" hidden>
+      <h3>Turn an accepted offer into a first-day plan</h3>
+      <p>Choose a role and work location. See which tasks can start immediately and which need approval.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>New hire · Riley Chen</h4><button id="hire-reset">Reset</button></div>
+          <label for="hire-role">Department</label><select id="hire-role"><option value="sales">Sales</option><option value="design">Design</option><option value="finance">Finance</option></select>
+          <label for="hire-location">Work location</label><select id="hire-location"><option value="remote">Remote</option><option value="office">Office</option></select>
+          <button class="btn" id="hire-start">Start onboarding</button>
+        </div>
+        <div class="review">
+          <div class="eyebrow"><i></i>Onboarding checklist</div>
+          <div aria-live="polite"><p class="answer" id="hire-phase"></p><ol class="steps" id="checklist"></ol></div>
+          <button class="btn" id="hire-approve" hidden>Approve access request</button>
+        </div>
+      </div>
+      <a class="more" href="#contact" data-topic="Workflow automation">Discuss a workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <div id="metrics" data-example="dashboard" hidden>
+      <h3>Spot a change in your sales mix</h3>
+      <p>Compare three months of sales across channels. Select a channel to see what changed.</p>
+      <div class="workflow">
+        <div class="mail">
+          <label for="channel">Sales channel</label>
+          <select id="channel"><option value="all">All channels</option><option value="online">Online</option><option value="retail">Retail</option><option value="wholesale">Wholesale</option></select>
+          <div id="sales-chart"></div>
+        </div>
+        <div class="review" aria-live="polite">
+          <div class="eyebrow"><i></i>Quarter in review</div>
+          <p class="answer" id="sales-total"></p><p id="sales-trend"></p>
+          <p id="sales-insight" class="evidence"></p>
+        </div>
+      </div>
+      <div class="footnote"><p class="fine">This simulation uses calculated totals and a template to summarize the trend.</p><a class="more" href="#contact" data-topic="Data &amp; analytics">Discuss your data <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+    <div id="intake" data-example="inquiries" hidden>
+      <h3 id="lead-title">From first inquiry to a reply ready for review</h3>
+      <p>Choose a customer message to see the details it contains and review a suggested reply.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></svg>Customer message</h3>
+            <button id="lead-reset" type="button">Reset</button>
+          </div>
+          <div class="presets" id="scenarios" role="group" aria-label="Example inquiries"></div>
+          <blockquote id="inquiry" class="sample-text"></blockquote>
+        </div>
+        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+        <div class="review">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Lead details</h3>
+            <span id="lead-badge"></span>
+          </div>
+          <dl id="fields">
+            <div><dt>Customer</dt><dd id="lead-name"></dd></div>
+            <div><dt>Contact</dt><dd id="lead-contact"></dd></div>
+            <div><dt>Service</dt><dd id="lead-service"></dd></div>
+            <div><dt>Requested time</dt><dd id="lead-when"></dd></div>
+          </dl>
+          <h4 class="draft-label">Draft reply</h4>
+          <p id="reply" class="sample-text"></p>
+          <p class="fine" role="status" id="lead-status"></p>
+          <button class="btn" type="button" id="accept">Approve draft</button>
+          <a href="#contact" id="lead-cta" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      <div class="footnote">
+        <p class="fine">A small model identifies the service. Rules extract contact details and timing, then a template drafts the reply.</p>
+        <a href="#contact" data-topic="AI integration" class="more">Discuss customer inquiries <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div id="price-demo" data-example="pricing" hidden>
+      <h3 id="demo-title">Extract prices from a supplier document</h3>
+      <p>Choose a sample document, then review the proposed price changes and approve the ones you want.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Supplier document</h3>
+          </div>
+          <div class="presets" id="documents" role="group" aria-label="Sample documents">
+            <button type="button">Price notice</button>
+            <button type="button">Invoice</button>
+            <button type="button">Partial update</button>
+          </div>
+          <div class="sender"><span aria-hidden="true">AV</span><div><strong>Hill Country AV Supply</strong><small id="document-type">Updated equipment pricing</small></div></div>
+          <blockquote class="sample-text" id="supplier"></blockquote>
+        </div>
+        <span class="bridge" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+        <div class="review">
+          <div class="flow-head">
+            <h3 id="review-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM20 2v4m-2-2h4"/></svg>Catalog review</h3>
+            <button type="button" id="restart">Reset</button>
+          </div>
+          <div id="changes" role="group" aria-labelledby="review-title"></div>
+          <p class="fine" id="policy">Changes of 10% or more need your selection. Unknown codes stay on hold.</p>
+          <p class="sr-only" id="reading" role="status"></p>
+          <button class="btn" id="approve" type="button">Approve selected</button>
+          <a href="#contact" id="automate" class="btn" hidden>Discuss my workflow <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      <div class="footnote">
+        <p class="fine">Sample catalog only. A small model runs in your browser to distinguish old and new prices. Nothing is uploaded or saved.</p>
+        <a href="#contact" data-topic="Systems integration" class="more">Discuss an integration <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+
+    <div id="visit" data-example="scheduling" hidden>
+      <h3>Schedule a job and its reminder</h3>
+      <p>Pick a time agreed with the customer. See how one choice updates the calendar and the reminder.</p>
+      <div class="workflow">
+        <div class="mail">
+          <div class="flow-head"><h4>TV installation</h4></div>
+          <p class="sample-text">Jamie · 65-inch TV and soundbar<br>Tuesday · 90 minutes</p>
+          <div class="presets" id="visit-times" role="group" aria-label="Appointment time">
+            <button type="button" data-end="10:30 AM">9 AM</button>
+            <button type="button" data-end="2:30 PM">1 PM</button>
+            <button type="button" data-end="5:30 PM">4 PM</button>
+          </div>
+        </div>
+        <div class="review" aria-live="polite">
+          <div class="eyebrow"><i></i>Calendar preview</div>
+          <p class="answer" id="visit-slot"></p>
+          <div class="evidence"><strong>Reminder · Monday at 5 PM</strong><p id="visit-note"></p></div>
+        </div>
+      </div>
+      <a class="more" href="#contact" data-topic="Workflow automation">Discuss scheduling <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
 </dialog>
 </body>
 </html>
