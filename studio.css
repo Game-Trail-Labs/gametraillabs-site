@@ -331,6 +331,7 @@ nav{gap:clamp(18px,2.05vw,35px)}
 .notices h2{margin-bottom:25px}
 .compose input[type=email]{cursor:text;font-size:16px}
 .compose .trap{display:none}
+.compose .cf-turnstile{margin-top:14px;min-width:0}
 .compose .btn{margin-top:18px}
 .compose .btn:disabled{cursor:wait;opacity:.75;transform:none}
 .compose .feedback[data-state=sent]{color:#89ebd6}

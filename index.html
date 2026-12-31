@@ -9,6 +9,7 @@
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css">
   <script defer src="shared.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script defer src="pricing.js"></script>
   <script defer src="leads.js"></script>
   <script defer src="examples.js"></script>
@@ -370,10 +371,9 @@
         <p>Tell us about a problem, an idea or a task that takes too long. A few sentences are enough. We’ll reply by email.</p>
         <a class="more" href="mailto:inquiries@gametraillabs.com">inquiries@gametraillabs.com <svg aria-hidden="true"><use href="#up"/></svg></a>
       </div>
-      <form id="project" class="compose" action="https://formsubmit.co/inquiries@gametraillabs.com" method="post">
+      <form id="project" class="compose" action="https://contact.invalid/contact/project" method="post">
         <label for="project-email">Your email</label>
         <input id="project-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@company.com">
-        <input type="hidden" name="_subject" value="Game Trail Labs · Project inquiry">
         <input type="text" class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="topic">Project type</label>
         <select id="topic" name="project_type">
@@ -393,8 +393,10 @@
           <p class="fine" id="estimate-summary"></p>
           <input type="hidden" name="estimate" id="estimate-data" disabled>
         </div>
-        <p class="fine" id="project-notice">Leave out sensitive information. FormSubmit delivers your message and stores it for 30 days.</p>
-        <button class="btn" type="submit">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <p class="fine" id="project-notice">Leave out sensitive information. Cloudflare checks for spam and sends your inquiry to our Gmail inbox so we can reply.</p>
+        <div class="cf-turnstile" data-sitekey="PENDING_PUBLIC_SITEKEY" data-action="project" data-theme="dark" data-size="flexible"></div>
+        <noscript>Please email us directly using the link above. The form requires JavaScript.</noscript>
+        <button class="btn" type="submit" disabled>Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
         <div role="status" class="feedback"></div>
       </form>
     </div>
