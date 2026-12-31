@@ -5,7 +5,7 @@ function followOldLinks() {
   if (location.hash === '#fees') select('#fees').open = true;
   if (location.hash === '#insights') location.replace('#faq');
   if (location.hash === '#products' && !select('#products')) location.replace('products.html');
-  if (location.hash === '#revenue' && !select('#revenue')) location.replace('agencies.html#revenue');
+  if (location.hash === '#revenue') location.replace('#savings');
 }
 followOldLinks();
 window.addEventListener('hashchange',followOldLinks);

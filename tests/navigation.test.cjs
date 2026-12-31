@@ -4,7 +4,7 @@ const { readFileSync, existsSync } = require('node:fs');
 const { join } = require('node:path');
 const root = join(__dirname, '..');
 const read = path => readFileSync(join(root, path), 'utf8');
-const pages = ['index.html','agencies.html','products.html'];
+const pages = ['index.html','products.html'];
 for (const page of pages) {
   test(page + ' has a unique heading, distinct IDs, and working local targets', () => {
     const source = read(page);
@@ -20,9 +20,14 @@ for (const page of pages) {
     }
   });
 }
-test('fixed-fee agency offer is separate from general project pricing', () => {
-  assert.ok(read('agency-report-example.pdf').startsWith('%PDF-'));
-  assert.match(read('agencies.html'),/\$750/);
+test('retired agency page is absent from the site and legacy links', () => {
+  assert.equal(existsSync(join(root,'agencies.html')),false);
+  for (const page of [...pages,'studio.js']) {
+    assert.doesNotMatch(read(page),/agencies\.html|For agencies|agency-report-example\.pdf/i);
+  }
+  assert.match(read('studio.js'),/location\.hash === '#revenue'.*location\.replace\('#savings'\)/);
+});
+test('general project pricing and navigation remain intact', () => {
   assert.doesNotMatch(read('index.html'),/\$750|\$5,000/);
   assert.match(read('index.html'),/<details id="fees">[\s\S]*?\$3,000 USD/);
   for (const page of pages) {
@@ -32,5 +37,4 @@ test('fixed-fee agency offer is separate from general project pricing', () => {
       assert.ok(nav.includes('>'+title+'<'));
     }
   }
-  assert.match(read('agencies.html'),/agency-report-example\.pdf/);
 });

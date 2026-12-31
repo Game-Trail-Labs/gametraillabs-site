@@ -7,10 +7,10 @@ const read = path => readFileSync(join(__dirname,'..',path),'utf8');
 const shared = read('shared.js');
 const action = 'https://example.workers.dev/contact/project';
 
-for (const path of ['index.html','agencies.html']) {
-  test(path + ' can post the message and reply address without opening a mail app', () => {
+test('project form can post the message and reply address without opening a mail app', () => {
+    const path='index.html';
     const form = read(path).match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
-    const name = path==='index.html'?'project':'agency';
+    const name = 'project';
     const target = new URL(form.match(/action="([^"]+)"/)[1]);
     assert.equal(target.origin,'https://gtl-inquiries.buildedgeapp.workers.dev');
     assert.ok(form.includes('data-sitekey="0x4AAAAAAHKRlwIO_UEIIA3A"'));
@@ -27,9 +27,8 @@ for (const path of ['index.html','agencies.html']) {
     assert.match(form,/Send message/);
     assert.match(form,/Cloudflare/);
     assert.doesNotMatch(shared,/mailto:/);
-    if (path==='index.html') assert.match(form,/name="project_type"/);
-  });
-}
+    assert.match(form,/name="project_type"/);
+});
 
 function scenario(fetch, width=450) {
   const widget={clientWidth:width,dataset:{size:"flexible"}};
@@ -142,12 +141,10 @@ test('verification recovery never clears the draft or sends a message on retry',
 test('narrow widgets select compact mode before Cloudflare renders',()=>{
   assert.equal(scenario(()=>{},260).widget.dataset.size,'compact');
   assert.equal(scenario(()=>{},370).widget.dataset.size,'flexible');
-  for (const path of ['index.html','agencies.html']) {
-    const h=read(path);
-    assert.ok(h.indexOf('src="shared.js') < h.indexOf('src="https://challenges.cloudflare.com'));
-    assert.match(h,/data-error-callback="verificationError"/);
-    assert.match(h,/class="verification-help" hidden[\s\S]*Retry verification[\s\S]*mailto:inquiries@/);
-  }
+  const h=read('index.html');
+  assert.ok(h.indexOf('src="shared.js') < h.indexOf('src="https://challenges.cloudflare.com'));
+  assert.match(h,/data-error-callback="verificationError"/);
+  assert.match(h,/class="verification-help" hidden[\s\S]*Retry verification[\s\S]*mailto:inquiries@/);
 });
 
 
@@ -168,30 +165,26 @@ test('sending and failure remain visible when the verification panel is hidden',
     assert.ok(s.message.value);
   }
 });
-test('both forms place the submission result outside the hidden verification help',()=>{
-  for(const path of ['index.html','agencies.html']) {
-    const html=read(path);
-    const form=html.match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
-    const outside=form.replace(/<div class="verification-help" hidden>[\s\S]*?<\/div>/,'');
-    assert.match(outside,/<div role="status" class="feedback"[^>]*><\/div>/);
-    assert.match(outside,/class="send-fallback" hidden>[\s\S]*mailto:inquiries@/);
-    assert.match(outside,/<span>Send message<\/span>/);
-  }
+test('the form places the submission result outside the hidden verification help',()=>{
+  const html=read('index.html');
+  const form=html.match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
+  const outside=form.replace(/<div class="verification-help" hidden>[\s\S]*?<\/div>/,'');
+  assert.match(outside,/<div role="status" class="feedback"[^>]*><\/div>/);
+  assert.match(outside,/class="send-fallback" hidden>[\s\S]*mailto:inquiries@/);
+  assert.match(outside,/<span>Send message<\/span>/);
 });
 
-test('contact forms collect a required name, optional phone and company with autofill',()=>{
-  for (const path of ['index.html','agencies.html']) {
-    const form=read(path).match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
-    for (const [key,auto,required] of [['contact_name','name',true],['phone','tel',false],['company','organization',false]]) {
-      const input=form.match(new RegExp('<input [^>]*name="'+key+'"[^>]*>'))[0];
-      assert.ok(input.includes('autocomplete="'+auto+'"'));
-      assert.equal(input.includes('required'),required);
-      const id=input.match(/id="([^"]+)"/)[1];
-      assert.ok(form.includes('for="'+id+'"'));
-      if (key==='phone') assert.match(input,/type="tel"/);
-    }
-    assert.match(form,/Prefer a call\?/);
+test('the contact form collects a required name, optional phone and company with autofill',()=>{
+  const form=read('index.html').match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
+  for (const [key,auto,required] of [['contact_name','name',true],['phone','tel',false],['company','organization',false]]) {
+    const input=form.match(new RegExp('<input [^>]*name="'+key+'"[^>]*>'))[0];
+    assert.ok(input.includes('autocomplete="'+auto+'"'));
+    assert.equal(input.includes('required'),required);
+    const id=input.match(/id="([^"]+)"/)[1];
+    assert.ok(form.includes('for="'+id+'"'));
+    if (key==='phone') assert.match(input,/type="tel"/);
   }
+  assert.match(form,/Prefer a call\?/);
 });
 
 test('reject whitespace names and short phone numbers and preserve long drafts',async()=>{
@@ -220,7 +213,8 @@ test('reject whitespace names and short phone numbers and preserve long drafts',
   assert.equal(s.remaining.textContent,'0 characters left');
 });
 
-for(const kind of ['project','agency']) for(const optional of [true,false]){
+for(const optional of [true,false]){
+  const kind='project';
   test(kind+' submission passes the Worker with optional fields '+(optional?'filled':'empty'),async t=>{
     const worker = require('../_contact/worker.mjs').default;
     const messages=[];
@@ -239,10 +233,8 @@ for(const kind of ['project','agency']) for(const optional of [true,false]){
       fields.company.value='  Café & Co.  ';
       fields.phone.value=' +1 (512) 555-0134 ext. 12 ';
     }
-    if(kind==='project'){
-      fields.project_type={value:'Custom software & apps'};
-      fields.estimate={value:'16 hours per month'};
-    }
+    fields.project_type={value:'Custom software & apps'};
+    fields.estimate={value:'16 hours per month'};
     const pending=s.submit();
     assert.ok(fields.company.disabled && fields.phone.disabled && fields.contact_name.disabled);
     await pending;
@@ -254,7 +246,7 @@ for(const kind of ['project','agency']) for(const optional of [true,false]){
     assert.equal(mail.text.includes('Phone: +1 (512) 555-0134 ext. 12'),optional);
     assert.equal(mail.text.includes('Company: Café & Co.'),optional);
     if(!optional) assert.doesNotMatch(mail.text,/Phone:|Company:/);
-    assert.equal(mail.text.includes('16 hours per month'),kind==='project');
+    assert.ok(mail.text.includes('16 hours per month'));
     assert.match(mail.text,/\n\nMy project$/);
   });
 }
