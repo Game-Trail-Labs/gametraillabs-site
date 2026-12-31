@@ -30,15 +30,22 @@ document.querySelectorAll('[data-topic]').forEach(link => {
 document.querySelectorAll('form.compose[method="post"]').forEach(form => {
   const note = form.elements.message;
   const button = form.querySelector('button[type=submit]');
-  const feedback = form.querySelector('[role=status]');
+  // Verification help has a separate, normally hidden status region.
+  const feedback = form.querySelector('.feedback');
+  const direct = form.querySelector('.send-fallback');
+  const label = button.querySelector('span');
   const widget = form.querySelector('.cf-turnstile');
-  const fallback = 'You can also email inquiries@gametraillabs.com.';
   function report(state, text) {
     feedback.dataset.state = state;
     feedback.textContent = text;
+    direct.hidden = state !== 'error';
+    label.textContent = state === 'sending' ? 'Sending…' : state === 'sent' ? 'Message sent' : 'Send message';
+    if (state === 'sent' || state === 'error') {
+      (direct.hidden ? feedback : direct).scrollIntoView({block:'nearest'});
+    }
   }
   if (!widget || new URL(form.action).hostname.endsWith('.invalid')) {
-    report('error', 'This form is unavailable. ' + fallback);
+    report('error', 'This form is unavailable.');
     return;
   }
   // The deferred widget script runs after this one. Allow narrow phones to fit the check.
@@ -59,7 +66,7 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
   window.verificationTimeout = () => offerRetry('Verification timed out. Try again without leaving the page.');
   window.verificationReady = () => {
     help.hidden = true;
-    if (feedback.dataset.state === 'verification') report('', '');
+    if (feedback.dataset.state === 'verification') report('ready', 'Verification complete. Tap Send message again to send your draft.');
   };
   retry.addEventListener('click', () => {
     if (!window.turnstile) {
@@ -71,13 +78,18 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
     window.turnstile.reset(widget);
   });
   button.disabled = false;
-  form.addEventListener('input', () => {
+  form.addEventListener('input', event => {
+    if (event.target.type === 'hidden') return;
     note.setCustomValidity('');
     if (!button.disabled) report('', '');
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (button.disabled || form.elements._honey.value) return;
+    if (button.disabled) return;
+    if (form.elements._honey.value) {
+      report('error', 'Your message wasn’t sent. Please email us directly.');
+      return;
+    }
     if (!note.value.trim()) {
       note.setCustomValidity('Please enter a message.');
       note.reportValidity();
@@ -100,26 +112,31 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
         method: 'POST', body: data, credentials: 'omit', redirect: 'error',
         referrerPolicy: 'no-referrer', signal: controller.signal
       });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) {
+      const result = response.ok ? await response.json() : null;
+      if (!response.ok || result?.success !== true) {
         const errors = {
           400: 'Check your email and message, then try again.',
-          403: 'Please complete the new spam check and try again.',
-          429: 'Please wait one minute before trying again.'
+          403: 'Your message wasn’t sent. Please verify again. (Code 403)',
+          429: 'Please wait one minute before trying again.',
+          502: 'We couldn’t confirm your message was sent.',
+          503: 'The contact service is temporarily unavailable.'
         };
         if (response.status === 403) {
           report('verification', errors[403]);
           offerRetry('Your draft is still here. If verification keeps failing, email us directly.');
           return;
         }
-        report('error', (errors[response.status] || 'We couldn’t send your message. Please try again.') + ' ' + fallback);
+        const reason = errors[response.status] || 'We couldn’t confirm your message was sent.';
+        const code = response.ok ? 'response' : response.status;
+        report('error', reason + ' Your draft is still here. (Code ' + code + ')');
         return;
       }
       help.hidden = true;
       form.reset();
       report('sent', 'Thanks! Your message was submitted. We’ll reply by email.');
-    } catch {
-      report('error', 'We couldn’t confirm delivery. Your message is still here. ' + fallback);
+    } catch (error) {
+      const code = controller.signal.aborted ? 'timeout' : error?.name === 'SyntaxError' ? 'response' : 'connection';
+      report('error', 'We couldn’t confirm delivery. Your draft is still here. (Code ' + code + ')');
     } finally {
       clearTimeout(timer);
       fields.forEach(field => { field.disabled = false; });

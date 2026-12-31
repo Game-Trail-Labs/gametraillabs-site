@@ -8,7 +8,7 @@
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
   <link rel="stylesheet" href="studio.css?v=examples-2">
-  <script defer src="shared.js?v=cf-contact-2"></script>
+  <script defer src="shared.js?v=cf-contact-3"></script>
   <script defer src="pricing.js"></script>
   <script defer src="leads.js"></script>
   <script defer src="examples.js"></script>
@@ -237,8 +237,9 @@
           <a class="text-link" href="mailto:inquiries@gametraillabs.com">Email us directly</a>
         </div>
         <noscript>Please email us directly using the link above. The form requires JavaScript.</noscript>
-        <button class="btn" type="submit" disabled>Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
-        <div role="status" class="feedback"></div>
+        <button class="btn" type="submit" disabled><span>Send message</span> <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <div role="status" class="feedback" aria-atomic="true"></div>
+        <p class="send-fallback" hidden><a class="text-link" href="mailto:inquiries@gametraillabs.com">Email inquiries@gametraillabs.com directly</a></p>
       </form>
     </div>
   </section>

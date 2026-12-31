@@ -34,14 +34,15 @@ for (const path of ['index.html','agencies.html']) {
 function scenario(fetch, width=450) {
   const widget={clientWidth:width,dataset:{size:"flexible"}};
   const listeners = {};
-  const button = {}, feedback = {dataset:{}};
+  const label = {textContent:'Send message'};
+  const button = {querySelector:s=>s==='span'?label:null}, feedback = {dataset:{},scrollIntoView(){}}, direct = {hidden:true,scrollIntoView(){}};
   const message = {value:'  My project  ',setCustomValidity(){},reportValidity(){}};
-  const retry={addEventListener(k,f){this[k]=f;}},helpText={};
+  const retry={addEventListener(k,f){this[k]=f;}},helpText={dataset:{}};
   const help={hidden:true,querySelector:s=>s==='button'?retry:helpText};
   const win={turnstile:{reset(){resets++}}};
   const form = {
     action, elements:{'cf-turnstile-response':{value:'token'},message,email:{value:'visitor@example.com'},_honey:{value:''}},
-    querySelector:s=>s==='.cf-turnstile'?widget:s==='.verification-help'?help:s.startsWith('button')?button:s.startsWith('#')?null:feedback,
+    querySelector:s=>s==='.cf-turnstile'?widget:s==='.verification-help'?help:s.startsWith('button')?button:s==='[role=status]'?helpText:s==='.feedback'?feedback:s==='.send-fallback'?direct:null,
     addEventListener:(event,fn)=>{listeners[event]=fn;},
     reset(){message.value='';}
   };
@@ -50,7 +51,7 @@ function scenario(fetch, width=450) {
   let resets=0;
   runInNewContext(shared,{document,fetch,URL,URLSearchParams,window:win,AbortController,setTimeout,clearTimeout,
     FormData:class extends Map {constructor(f){super(Object.entries(f.elements).map(([k,v])=>[k,v.value]));}}});
-  return {widget,help,helpText,win,retry,resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
+  return {widget,label,direct,help,helpText,win,retry,resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
 }
 
 test('send once, trim the message, and reset only after confirmed success', async () => {
@@ -66,6 +67,9 @@ test('send once, trim the message, and reset only after confirmed success', asyn
   assert.ok(s.button.disabled);
   await Promise.all([pending,s.submit()]);
   assert.equal(count,1);
+  s.win.verificationReady();
+  assert.equal(s.label.textContent,'Message sent');
+  assert.ok(s.direct.hidden);
   assert.equal(s.feedback.dataset.state,'sent');
   assert.equal(s.message.value,'');
   assert.equal(s.button.disabled,false);
@@ -90,6 +94,7 @@ test('ignore the spam trap and empty messages without a request', async () => {
   const s=scenario(()=>{calls++;});
   s.form.elements._honey.value='bot';
   await s.submit();
+  assert.equal(s.feedback.dataset.state,'error');
   s.form.elements._honey.value='';
   s.message.value='  ';
   await s.submit();
@@ -124,6 +129,8 @@ test('verification recovery never clears the draft or sends a message on retry',
   assert.equal(s.help.hidden,false);
   assert.equal(sends,1);
   assert.ok(s.message.value);
+  s.win.verificationReady();
+  assert.match(s.feedback.textContent,/Tap Send message/);
   delete s.win.turnstile;
   s.retry.click();
   assert.match(s.helpText.textContent,/didn’t load/);
@@ -138,5 +145,34 @@ test('narrow widgets select compact mode before Cloudflare renders',()=>{
     assert.ok(h.indexOf('src="shared.js') < h.indexOf('src="https://challenges.cloudflare.com'));
     assert.match(h,/data-error-callback="verificationError"/);
     assert.match(h,/class="verification-help" hidden[\s\S]*Retry verification[\s\S]*mailto:inquiries@/);
+  }
+});
+
+
+test('sending and failure remain visible when the verification panel is hidden',async()=>{
+  for (const status of [400,429,502,503]) {
+    const s=scenario(async()=>({ok:false,status,json:async()=>({success:false})}));
+    s.win.verificationReady();
+    const pending=s.submit();
+    assert.equal(s.feedback.dataset.state,'sending');
+    assert.equal(s.label.textContent,'Sending…');
+    await pending;
+    s.win.verificationReady();
+    assert.ok(s.help.hidden);
+    assert.equal(s.feedback.dataset.state,'error');
+    assert.match(s.feedback.textContent,new RegExp(String(status)));
+    assert.equal(s.direct.hidden,false);
+    assert.equal(s.label.textContent,'Send message');
+    assert.ok(s.message.value);
+  }
+});
+test('both forms place the submission result outside the hidden verification help',()=>{
+  for(const path of ['index.html','agencies.html']) {
+    const html=read(path);
+    const form=html.match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
+    const outside=form.replace(/<div class="verification-help" hidden>[\s\S]*?<\/div>/,'');
+    assert.match(outside,/<div role="status" class="feedback"[^>]*><\/div>/);
+    assert.match(outside,/class="send-fallback" hidden>[\s\S]*mailto:inquiries@/);
+    assert.match(outside,/<span>Send message<\/span>/);
   }
 });
