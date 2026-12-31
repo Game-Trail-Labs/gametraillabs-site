@@ -12,7 +12,9 @@ for (const path of ['index.html','agencies.html']) {
     const form = read(path).match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
     const name = path==='index.html'?'project':'agency';
     const target = new URL(form.match(/action="([^"]+)"/)[1]);
-    assert.equal(target.protocol,'https:');
+    assert.equal(target.origin,'https://gtl-inquiries.buildedgeapp.workers.dev');
+    assert.ok(form.includes('data-sitekey="0x4AAAAAAHKRlwIO_UEIIA3A"'));
+    assert.doesNotMatch(form,/contact\.invalid|PENDING_PUBLIC_SITEKEY/);
     assert.equal(target.pathname,'/contact/'+name);
     assert.ok(form.includes('method="post"'));
     assert.ok(form.includes('data-action="'+name+'"'));

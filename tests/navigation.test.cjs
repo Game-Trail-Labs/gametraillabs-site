@@ -13,7 +13,8 @@ for (const page of pages) {
     assert.equal(source.match(/<h1\b/g).length,1);
     for (const [,target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https:|mailto:)/.test(target)) continue;
-      const [file,id] = target.split('#');
+      const [resource,id] = target.split('#');
+      const file = resource.split('?')[0];
       if (file) assert.ok(existsSync(join(root,file)),target);
       if (id) assert.ok(read(file || page).includes('id="' + id + '"'),target);
     }
