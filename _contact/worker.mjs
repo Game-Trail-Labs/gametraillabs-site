@@ -111,7 +111,7 @@ export default {
       if (!input) return reply(400);
       stage = 'siteverify';
       const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(7000),
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(7000),
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({secret: env.TURNSTILE_SECRET.trim(), response: input.token, remoteip: ip})
       });
