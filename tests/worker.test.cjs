@@ -18,7 +18,7 @@ function setup(t) {
   };
   const verdict={success:true,hostname:'gametraillabs.com',action:'project'};
   t.mock.method(globalThis,'fetch',async (url,init)=>{
-    checks.push({url,body:init.body,headers:init.headers});
+    checks.push({url,body:init.body,headers:init.headers,redirect:init.redirect});
     return Response.json(verdict);
   });
   async function post(fields={},options={}) {
@@ -55,6 +55,7 @@ for (const action of ['project','agency']) {
     assert.deepEqual(s.limits,['gtl-contact:192.0.2.7']);
     assert.equal(s.checks[0].url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
     assert.equal(s.checks[0].headers['Content-Type'],'application/json');
+    assert.equal(s.checks[0].redirect,'manual');
     assert.deepEqual(JSON.parse(s.checks[0].body),{secret:'fixture',response:'dummy-token',remoteip:'192.0.2.7'});
     assert.equal(s.mail.length,1);
     const [m]=s.mail;
@@ -190,4 +191,15 @@ test('rate limit outages never trigger Siteverify or email',async t=>{
   assert.equal((await s.post()).status,503);
   assert.deepEqual(s.logs,[['gtl-contact','project','rate-limit','exception']]);
   assert.equal(s.checks.length+s.mail.length,0);
+});
+
+test('Siteverify redirects fail closed without following the redirect or sending mail',async t=>{
+  const s=setup(t);
+  globalThis.fetch=async(url,init)=>{
+    assert.equal(init.redirect,'manual');
+    return new Response(null,{status:302,headers:{Location:'https://example.org/'}});
+  };
+  assert.equal((await s.post()).status,503);
+  assert.deepEqual(s.logs,[['gtl-contact','project','siteverify','upstream-http']]);
+  assert.equal(s.mail.length,0);
 });
