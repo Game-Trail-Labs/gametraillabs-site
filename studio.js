@@ -82,7 +82,10 @@ document.querySelectorAll('.card').forEach(card => {
 });
 select('#example-link').addEventListener('click', () => dialog.close());
 dialog.querySelector('a.btn').addEventListener('click', () => {
-  select('#topic').value = select('#info-title').textContent;
+  // Match the visible label while keeping the contact Worker's existing values.
+  const topic = select('#topic');
+  const option = Array.from(topic.options).find(item => item.label === select('#info-title').textContent);
+  if (option) topic.value = option.value;
   dialog.close();
 });
 dialog.addEventListener('click', event => {
@@ -90,6 +93,14 @@ dialog.addEventListener('click', event => {
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+
+select('#stella-pilot').addEventListener('click', () => {
+  const message = select('#description');
+  if (message.value.trim()) return;
+  select('#topic').value = 'Workflow automation';
+  message.value = 'I’m interested in the Stella pilot. Could you tell me more?';
+  message.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
 const supplier = select('#supplier');

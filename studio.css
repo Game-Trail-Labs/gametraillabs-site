@@ -549,3 +549,16 @@ nav a,.contact{white-space:nowrap}
   #demo .example-bar{margin-bottom:14px}
   #demo .records div{flex-wrap:wrap}
 }
+
+/* Stella pilot */
+.stella{margin-bottom:24px;grid-template-columns:1.4fr 1fr;background:radial-gradient(ellipse at 79% 48%,#482051 0%,transparent 48%),linear-gradient(115deg,#171025,#110b20)}
+.stella p+p{margin-top:14px}
+.stella-mark{position:relative;display:grid;place-items:center;isolation:isolate;justify-self:center;width:min(92%,300px);aspect-ratio:1}
+.stella-mark img{width:50%;height:auto;filter:drop-shadow(0 8px 16px #09031570)}
+.stella-mark:before,.stella-mark:after{content:"";position:absolute;z-index:-1;inset:9%;border:1px solid #e89cff40;border-radius:50%;background:linear-gradient(140deg,#ff90651a,#7743e518)}
+.stella-mark:after{inset:0;background:transparent;border-color:#ffacbe26}
+@media(max-width:740px){
+  .stella{grid-template-columns:1fr;min-height:0;padding-bottom:28px;background:radial-gradient(ellipse at right top,#482051,transparent 46%),#161024}
+  .stella h3{margin:18px 0 24px}
+  .stella-mark{position:absolute;right:18px;top:16px;width:82px}
+}
