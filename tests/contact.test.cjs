@@ -36,13 +36,15 @@ function scenario(fetch, width=450) {
   const listeners = {};
   const label = {textContent:'Send message'};
   const button = {querySelector:s=>s==='span'?label:null}, feedback = {dataset:{},scrollIntoView(){}}, direct = {hidden:true,scrollIntoView(){}};
-  const message = {value:'  My project  ',setCustomValidity(){},reportValidity(){}};
+  const field=value=>({value,setCustomValidity(text){this.problem=text},reportValidity(){}});
+  const message = {...field('  My project  '),maxLength:850};
+  const remaining = {hidden:true,classList:{toggle(){}}};
   const retry={addEventListener(k,f){this[k]=f;}},helpText={dataset:{}};
   const help={hidden:true,querySelector:s=>s==='button'?retry:helpText};
   const win={turnstile:{reset(){resets++}}};
   const form = {
-    action, elements:{'cf-turnstile-response':{value:'token'},message,email:{value:'visitor@example.com'},_honey:{value:''}},
-    querySelector:s=>s==='.cf-turnstile'?widget:s==='.verification-help'?help:s.startsWith('button')?button:s==='[role=status]'?helpText:s==='.feedback'?feedback:s==='.send-fallback'?direct:null,
+    action, elements:{contact_name:field('  Sam  '),company:field(''),phone:field(''),'cf-turnstile-response':{value:'token'},message,email:{value:'visitor@example.com'},_honey:{value:''}},
+    querySelector:s=>s==='.remaining'?remaining:s==='.cf-turnstile'?widget:s==='.verification-help'?help:s.startsWith('button')?button:s==='[role=status]'?helpText:s==='.feedback'?feedback:s==='.send-fallback'?direct:null,
     addEventListener:(event,fn)=>{listeners[event]=fn;},
     reset(){message.value='';}
   };
@@ -51,7 +53,7 @@ function scenario(fetch, width=450) {
   let resets=0;
   runInNewContext(shared,{document,fetch,URL,URLSearchParams,window:win,AbortController,setTimeout,clearTimeout,
     FormData:class extends Map {constructor(f){super(Object.entries(f.elements).map(([k,v])=>[k,v.value]));}}});
-  return {widget,label,direct,help,helpText,win,retry,resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
+  return {remaining,input:()=>listeners.input({target:message}),widget,label,direct,help,helpText,win,retry,resets:()=>resets,form,feedback,button,message,submit:()=>listeners.submit({preventDefault(){}})};
 }
 
 test('send once, trim the message, and reset only after confirmed success', async () => {
@@ -59,7 +61,7 @@ test('send once, trim the message, and reset only after confirmed success', asyn
   const s=scenario(async (url,opts)=>{
     count++;
     assert.equal(String(url),action);
-    assert.equal(opts.body.get('message'),'My project');
+    assert.equal(opts.body.get('message'),'Name: Sam\n\nMy project');
     assert.equal(opts.body.get('email'),'visitor@example.com');
     return {ok:true,json:async()=>({success:true})};
   });
@@ -176,3 +178,83 @@ test('both forms place the submission result outside the hidden verification hel
     assert.match(outside,/<span>Send message<\/span>/);
   }
 });
+
+test('contact forms collect a required name, optional phone and company with autofill',()=>{
+  for (const path of ['index.html','agencies.html']) {
+    const form=read(path).match(/<form [^>]*class="compose"[^>]*>[\s\S]*?<\/form>/)[0];
+    for (const [key,auto,required] of [['contact_name','name',true],['phone','tel',false],['company','organization',false]]) {
+      const input=form.match(new RegExp('<input [^>]*name="'+key+'"[^>]*>'))[0];
+      assert.ok(input.includes('autocomplete="'+auto+'"'));
+      assert.equal(input.includes('required'),required);
+      const id=input.match(/id="([^"]+)"/)[1];
+      assert.ok(form.includes('for="'+id+'"'));
+      if (key==='phone') assert.match(input,/type="tel"/);
+    }
+    assert.match(form,/Prefer a call\?/);
+  }
+});
+
+test('reject whitespace names and short phone numbers and preserve long drafts',async()=>{
+  let sends=0;
+  const s=scenario(()=>{sends++});
+  const {contact_name:name,phone}=s.form.elements;
+  name.value='  ';
+  await s.submit();
+  assert.match(name.problem,/name/);
+  name.value='Sam';
+  phone.value='123';
+  s.input();
+  await s.submit();
+  assert.match(phone.problem,/phone/);
+  phone.value='';
+  s.message.value='a'.repeat(840);
+  s.input();
+  await s.submit();
+  assert.equal(sends,0);
+  assert.equal(s.message.value.length,840);
+  assert.equal(s.remaining.hidden,false);
+  assert.match(s.message.problem,/1 character\./);
+  s.message.value='a'.repeat(839);
+  s.input();
+  assert.equal(s.message.problem,'');
+  assert.equal(s.remaining.textContent,'0 characters left');
+});
+
+for(const kind of ['project','agency']) for(const optional of [true,false]){
+  test(kind+' submission passes the Worker with optional fields '+(optional?'filled':'empty'),async t=>{
+    const worker = require('../_contact/worker.mjs').default;
+    const messages=[];
+    t.mock.method(globalThis,'fetch',async()=>Response.json({success:true,hostname:'gametraillabs.com',action:kind}));
+    const env={CONTACT_TO:'example@gmail.com',TURNSTILE_SECRET:'fixture',
+      CONTACT_LIMIT:{async limit(){return {success:true}}},
+      CONTACT_EMAIL:{async send(m){messages.push(m);return {messageId:'example-id'}}}};
+    const s=scenario(async(url,opts)=>{
+      const req=new Request(url,{...opts,headers:{Origin:'https://gametraillabs.com','CF-Connecting-IP':'192.0.2.7'}});
+      return worker.fetch(req,env);
+    });
+    s.form.action='https://example.workers.dev/contact/'+kind;
+    const fields=s.form.elements;
+    fields.contact_name.value='  Zoë O’Neil  ';
+    if(optional){
+      fields.company.value='  Café & Co.  ';
+      fields.phone.value=' +1 (512) 555-0134 ext. 12 ';
+    }
+    if(kind==='project'){
+      fields.project_type={value:'Custom software & apps'};
+      fields.estimate={value:'16 hours per month'};
+    }
+    const pending=s.submit();
+    assert.ok(fields.company.disabled && fields.phone.disabled && fields.contact_name.disabled);
+    await pending;
+    assert.equal(s.feedback.dataset.state,'sent');
+    assert.equal(messages.length,1);
+    const [mail]=messages;
+    assert.equal(mail.replyTo,'visitor@example.com');
+    assert.match(mail.text,/Name: Zoë O’Neil\n/);
+    assert.equal(mail.text.includes('Phone: +1 (512) 555-0134 ext. 12'),optional);
+    assert.equal(mail.text.includes('Company: Café & Co.'),optional);
+    if(!optional) assert.doesNotMatch(mail.text,/Phone:|Company:/);
+    assert.equal(mail.text.includes('16 hours per month'),kind==='project');
+    assert.match(mail.text,/\n\nMy project$/);
+  });
+}

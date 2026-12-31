@@ -86,7 +86,7 @@ details p{max-width:75ch;margin-top:15px}
 .fine{font-size:14px;margin:14px 0 0;line-height:1.55}
 label{font-size:15px;margin:16px 0 7px}
 label:first-child{margin-top:0}
-select,textarea,.compose input[type=email]{width:100%;display:block;border:1px solid #554767;border-radius:9px;padding:12px 14px;background:#0b0914}
+select,textarea,.contact-fields input{width:100%;display:block;border:1px solid #554767;border-radius:9px;padding:12px 14px;background:#0b0914}
 textarea{resize:vertical}
 textarea::placeholder,.compose input::placeholder{color:#9b93ac}
 footer{padding:45px 0;color:#b5abc5;font-size:14px}
@@ -318,7 +318,13 @@ nav{gap:clamp(18px,2.05vw,35px)}
 .checks>div{border:1px solid #372943;border-radius:16px;background:linear-gradient(145deg,#1d1428,#100d1b);padding:clamp(20px,2.1vw,32px);display:flex;flex-direction:column}
 .checks h3{font-size:clamp(19px,1.68vw,27px);letter-spacing:-.035em}
 .notices h2{margin-bottom:25px}
-.compose input[type=email]{cursor:text;font-size:16px}
+.contact-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.contact-fields>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.contact-fields input,.compose textarea{cursor:text;font-size:16px;min-width:0}
+.compose select{font-size:16px}
+.compose .call-hint,.compose .remaining{margin-top:7px;color:var(--dim)}
+.compose .remaining{text-align:right}
+.compose .remaining.over{color:#ffd1aa}
 .compose .trap{display:none}
 .compose .cf-turnstile{margin-top:14px;min-width:0}
 .compose .btn{margin-top:18px}

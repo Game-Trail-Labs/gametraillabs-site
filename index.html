@@ -7,8 +7,8 @@
   <meta name="description" content="See which tasks your business could automate. Estimate time saved and project costs, try interactive demos and explore custom software from Game Trail Labs.">
   <title>Game Trail Labs | Custom Software &amp; AI Integration</title>
   <link rel="icon" href="brand.webp">
-  <link rel="stylesheet" href="studio.css?v=examples-2">
-  <script defer src="shared.js?v=cf-contact-3"></script>
+  <link rel="stylesheet" href="studio.css?v=contact-4">
+  <script defer src="shared.js?v=cf-contact-4"></script>
   <script defer src="pricing.js"></script>
   <script defer src="leads.js"></script>
   <script defer src="examples.js"></script>
@@ -208,8 +208,25 @@
         <a class="more" href="mailto:inquiries@gametraillabs.com">inquiries@gametraillabs.com <svg aria-hidden="true"><use href="#up"/></svg></a>
       </div>
       <form id="project" class="compose" action="https://gtl-inquiries.buildedgeapp.workers.dev/contact/project" method="post">
-        <label for="project-email">Your email</label>
-        <input id="project-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@company.com">
+        <div class="contact-fields">
+          <div>
+            <label for="project-name">Your name</label>
+            <input id="project-name" name="contact_name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div>
+            <label for="project-email">Your email</label>
+            <input id="project-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@company.com">
+          </div>
+          <div>
+            <label for="project-phone">Phone number (optional)</label>
+            <input id="project-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" aria-describedby="project-call">
+          </div>
+          <div>
+            <label for="project-company">Company name (optional)</label>
+            <input id="project-company" name="company" type="text" autocomplete="organization" maxlength="100">
+          </div>
+        </div>
+        <p id="project-call" class="fine call-hint">Prefer a call? Leave your number and we’ll arrange a time to connect.</p>
         <input type="text" class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="topic">Project type</label>
         <select id="topic" name="project_type">
@@ -222,8 +239,9 @@
           <option>AI agents</option>
           <option>Other inquiry</option>
         </select>
-        <label for="description">What would you like to change?</label>
-        <textarea id="description" name="message" aria-describedby="project-notice" rows="4" maxlength="850" required placeholder="We’d like to…"></textarea>
+        <label for="description">How can we help?</label>
+        <textarea id="description" name="message" aria-describedby="project-notice project-remaining" rows="4" maxlength="850" required placeholder="Tell us what you’re working on…"></textarea>
+        <p class="fine remaining" id="project-remaining" hidden></p>
         <div id="estimate-share" hidden>
           <label><input type="checkbox" id="include-estimate" autocomplete="off" aria-describedby="estimate-summary"> Include my estimate with this message</label>
           <p class="fine" id="estimate-summary"></p>

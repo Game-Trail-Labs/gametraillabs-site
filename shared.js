@@ -29,6 +29,25 @@ document.querySelectorAll('[data-topic]').forEach(link => {
 // Each Page posts to its own Worker path. Turnstile supplies a single-use token.
 document.querySelectorAll('form.compose[method="post"]').forEach(form => {
   const note = form.elements.message;
+  const {contact_name: name, phone, company} = form.elements;
+  const remaining = form.querySelector('.remaining');
+  // Keep the Worker's strict request schema. Contact details belong in the
+  // plain-text body only. Leave the visitor's editable draft untouched.
+  function inquiry() {
+    const lines = ['Name: ' + name.value.trim()];
+    if (phone.value.trim()) lines.push('Phone: ' + phone.value.trim());
+    if (company.value.trim()) lines.push('Company: ' + company.value.trim());
+    return lines.join('\n') + '\n\n' + note.value.trim();
+  }
+  function updateBudget() {
+    const left = note.maxLength - inquiry().length;
+    remaining.hidden = left > 100;
+    remaining.classList.toggle('over', left < 0);
+    remaining.textContent = left < 0 ? 'Please shorten your message by ' + (-left) +
+      (left === -1 ? ' character.' : ' characters.') : left + (left === 1 ? ' character left' : ' characters left');
+    note.setCustomValidity(left < 0 ? remaining.textContent : '');
+    return left >= 0;
+  }
   const button = form.querySelector('button[type=submit]');
   // Verification help has a separate, normally hidden status region.
   const feedback = form.querySelector('.feedback');
@@ -80,7 +99,9 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
   button.disabled = false;
   form.addEventListener('input', event => {
     if (event.target.type === 'hidden') return;
-    note.setCustomValidity('');
+    name.setCustomValidity('');
+    phone.setCustomValidity('');
+    updateBudget();
     if (!button.disabled) report('', '');
   });
   form.addEventListener('submit', async event => {
@@ -88,6 +109,21 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
     if (button.disabled) return;
     if (form.elements._honey.value) {
       report('error', 'Your message wasn’t sent. Please email us directly.');
+      return;
+    }
+    if (!name.value.trim()) {
+      name.setCustomValidity('Please enter your name.');
+      name.reportValidity();
+      return;
+    }
+    const number = phone.value.trim();
+    if (number && number.replace(/\D/g, '').length < 7) {
+      phone.setCustomValidity('Enter a phone number with area code or leave this field blank.');
+      phone.reportValidity();
+      return;
+    }
+    if (!updateBudget()) {
+      note.reportValidity();
       return;
     }
     if (!note.value.trim()) {
@@ -100,8 +136,9 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
       if (help.hidden) offerRetry('Please complete the spam check. If it won’t load, try again or email us directly.');
       return;
     }
-    data.set('message', note.value.trim());
-    const fields = [form.elements.email, note, form.elements.project_type, button,
+    for (const key of ['contact_name', 'phone', 'company']) data.delete(key);
+    data.set('message', inquiry());
+    const fields = [name, phone, company, form.elements.email, note, form.elements.project_type, button,
       form.querySelector('#include-estimate')].filter(Boolean);
     fields.forEach(field => { field.disabled = true; });
     report('sending', 'Sending your message…');
@@ -133,6 +170,7 @@ document.querySelectorAll('form.compose[method="post"]').forEach(form => {
       }
       help.hidden = true;
       form.reset();
+      remaining.hidden = true;
       report('sent', 'Thanks! Your message was submitted. We’ll reply by email.');
     } catch (error) {
       const code = controller.signal.aborted ? 'timeout' : error?.name === 'SyntaxError' ? 'response' : 'connection';
