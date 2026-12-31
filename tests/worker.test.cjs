@@ -9,7 +9,8 @@ const submitted={email:'visitor+web@example.org', message:'  Test message\n✓  
 const to='example@gmail.com';
 
 function setup(t) {
-  const mail=[],checks=[],limits=[];
+  const mail=[],checks=[],limits=[],logs=[];
+  t.mock.method(console,'error',(...args)=>logs.push(args));
   const env={
     CONTACT_EMAIL:{async send(m){mail.push(m);return {messageId:'123'};}},
     CONTACT_LIMIT:{async limit({key}){limits.push(key);return {success:true};}},
@@ -17,7 +18,7 @@ function setup(t) {
   };
   const verdict={success:true,hostname:'gametraillabs.com',action:'project'};
   t.mock.method(globalThis,'fetch',async (url,init)=>{
-    checks.push({url,body:init.body});
+    checks.push({url,body:init.body,headers:init.headers});
     return Response.json(verdict);
   });
   async function post(fields={},options={}) {
@@ -31,7 +32,7 @@ function setup(t) {
     });
     return worker.fetch(req,env);
   }
-  return {env,mail,checks,limits,verdict,post};
+  return {env,mail,checks,limits,verdict,post,logs};
 }
 
 test('configuration restricts the email binding and deploys no routes or secrets',()=>{
@@ -53,7 +54,8 @@ for (const action of ['project','agency']) {
     assert.deepEqual(await result.json(),{success:true});
     assert.deepEqual(s.limits,['gtl-contact:192.0.2.7']);
     assert.equal(s.checks[0].url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
-    assert.deepEqual(Object.fromEntries(s.checks[0].body),{secret:'fixture',response:'dummy-token',remoteip:'192.0.2.7'});
+    assert.equal(s.checks[0].headers['Content-Type'],'application/json');
+    assert.deepEqual(JSON.parse(s.checks[0].body),{secret:'fixture',response:'dummy-token',remoteip:'192.0.2.7'});
     assert.equal(s.mail.length,1);
     const [m]=s.mail;
     assert.equal(m.to,to);
@@ -129,4 +131,63 @@ test('provider failures never report success or leak error details',async t=>{
   assert.deepEqual(await r.json(),{success:false});
   globalThis.fetch=async()=>{throw Error('network');};
   assert.equal((await s.post()).status,503);
+});
+
+test('identify missing configuration before verification without disclosing values',async t=>{
+  const s=setup(t);
+  for(const [key,label] of Object.entries({CONTACT_TO:'recipient',CONTACT_EMAIL:'email-binding',
+    CONTACT_LIMIT:'rate-binding',TURNSTILE_SECRET:'turnstile-secret'})){
+    const value=s.env[key];
+    delete s.env[key];
+    const result=await s.post();
+    assert.equal(result.status,503);
+    assert.deepEqual(await result.json(),{success:false});
+    assert.deepEqual(s.logs.pop(),['gtl-contact','project','config',label]);
+    s.env[key]=value;
+  }
+  assert.equal(s.checks.length+s.mail.length,0);
+});
+
+test('distinguish unavailable verifier from invalid visitor response and suppress sensitive details',async t=>{
+  const s=setup(t);
+  s.verdict.success=false;
+  for (const [code,reason] of [['invalid-input-secret','secret-rejected'],['internal-error','upstream-error']]){
+    s.verdict['error-codes']=[code,submitted.email];
+    assert.equal((await s.post()).status,503);
+    assert.deepEqual(s.logs.pop(),['gtl-contact','project','siteverify',reason]);
+  }
+  s.verdict['error-codes']=['timeout-or-duplicate'];
+  assert.equal((await s.post()).status,403);
+  assert.equal(s.logs.length,0);
+  globalThis.fetch=async()=>new Response('private response',{status:500});
+  assert.equal((await s.post()).status,503);
+  assert.deepEqual(s.logs,[['gtl-contact','project','siteverify','upstream-http']]);
+  assert.equal(s.mail.length,0);
+});
+
+test('only fixed error codes reach the live tail, never raw provider errors or an automatic resend',async t=>{
+  const s=setup(t);
+  s.verdict.action='agency';
+  let calls=0;
+  for(const [code,reason] of [['E_SENDER_DOMAIN_NOT_CONFIGURED','E_SENDER_DOMAIN_NOT_CONFIGURED'],
+    ['E_RECIPIENT_NOT_ALLOWED','E_RECIPIENT_NOT_ALLOWED'],[submitted.email,'exception']]){
+    s.env.CONTACT_EMAIL.send=async()=>{
+      calls++;
+      throw Object.assign(new Error(JSON.stringify(submitted)),{code});
+    };
+    const result=await s.post({},{action:'agency'});
+    assert.equal(result.status,503);
+    assert.deepEqual(await result.json(),{success:false});
+    assert.deepEqual(s.logs.pop(),['gtl-contact','agency','email',reason]);
+  }
+  assert.equal(calls,3);
+  assert.equal(s.logs.length,0);
+});
+
+test('rate limit outages never trigger Siteverify or email',async t=>{
+  const s=setup(t);
+  s.env.CONTACT_LIMIT.limit=async()=>{throw Error('private detail');};
+  assert.equal((await s.post()).status,503);
+  assert.deepEqual(s.logs,[['gtl-contact','project','rate-limit','exception']]);
+  assert.equal(s.checks.length+s.mail.length,0);
 });

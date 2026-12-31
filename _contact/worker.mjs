@@ -11,7 +11,7 @@ const maxBytes = 16384;
 const sender = 'inquiries@gametraillabs.com';
 
 function mailbox(value) {
-  if (!value || value.length > 254 || /[\s\x00-\x1f\x7f]/.test(value)) return false;
+  if (typeof value !== 'string' || !value || value.length > 254 || /[\s\x00-\x1f\x7f]/.test(value)) return false;
   const [local, domain, extra] = value.split('@');
   if (extra !== undefined || !local || local.length > 64 || !domain) return false;
   return local.split('.').every(part => /^[A-Za-z0-9!#$%&'*+/=?^_{}|~-]+$/.test(part)) &&
@@ -59,6 +59,18 @@ function parse(body, action) {
   return {email, message, token, topic, estimate};
 }
 
+// Only fixed labels may reach a live tail. Never log the request, provider
+// message, verification response, email addresses, visitor IP or secrets.
+const sendErrors = new Set([
+  'E_VALIDATION_ERROR', 'E_FIELD_MISSING', 'E_SENDER_NOT_VERIFIED',
+  'E_SENDER_DOMAIN_NOT_AVAILABLE', 'E_SENDER_DOMAIN_NOT_CONFIGURED',
+  'E_EMAIL_SENDING_NOT_READY', 'E_RECIPIENT_NOT_ALLOWED', 'E_RECIPIENT_PLAN_RESTRICTED',
+  'E_RECIPIENT_SUPPRESSED', 'E_ACCOUNT_SUSPENDED', 'E_CONTENT_TOO_LARGE',
+  'E_DELIVERY_FAILED', 'E_RATE_LIMIT_EXCEEDED', 'E_DAILY_LIMIT_EXCEEDED',
+  'E_INTERNAL_SERVER_ERROR', 'E_HEADER_NOT_ALLOWED', 'E_HEADER_USE_API_FIELD',
+  'E_HEADER_VALUE_INVALID', 'E_HEADER_VALUE_TOO_LONG', 'E_HEADER_NAME_INVALID'
+]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -76,24 +88,43 @@ export default {
     if (!/^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(request.headers.get('Content-Type') || '')) return reply(415);
     if (Number(request.headers.get('Content-Length')) > maxBytes) return reply(413);
     const ip = request.headers.get('CF-Connecting-IP');
-    if (!ip || !env.TURNSTILE_SECRET || !mailbox(env.CONTACT_TO)) return reply(503);
+    function fail(stage, reason, status = 503) {
+      console.error('gtl-contact', form.action, stage, reason);
+      return reply(status);
+    }
+    if (!ip) return fail('config', 'client-ip');
+    if (typeof env.TURNSTILE_SECRET !== 'string' || !env.TURNSTILE_SECRET.trim())
+      return fail('config', 'turnstile-secret');
+    if (!mailbox(env.CONTACT_TO)) return fail('config', 'recipient');
+    if (typeof env.CONTACT_LIMIT?.limit !== 'function') return fail('config', 'rate-binding');
+    if (typeof env.CONTACT_EMAIL?.send !== 'function') return fail('config', 'email-binding');
+    let stage = 'rate-limit';
     try {
       if (!(await env.CONTACT_LIMIT.limit({key: 'gtl-contact:' + ip})).success) {
         headers['Retry-After'] = '60';
         return reply(429);
       }
+      stage = 'request';
       const body = await readBody(request);
       if (body === null) return reply(413);
       const input = parse(body, form.action);
       if (!input) return reply(400);
+      stage = 'siteverify';
       const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(7000),
-        body: new URLSearchParams({secret: env.TURNSTILE_SECRET, response: input.token, remoteip: ip})
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({secret: env.TURNSTILE_SECRET.trim(), response: input.token, remoteip: ip})
       });
-      if (!check.ok) return reply(503);
+      if (!check.ok) return fail(stage, 'upstream-http');
       const result = await check.json();
-      if (result.success !== true || result.hostname !== new URL(origin).hostname ||
-          result.action !== form.action) return reply(403);
+      const codes = Array.isArray(result?.['error-codes']) ? result['error-codes'] : [];
+      if (codes.includes('invalid-input-secret') || codes.includes('missing-input-secret'))
+        return fail(stage, 'secret-rejected');
+      if (codes.includes('internal-error')) return fail(stage, 'upstream-error');
+      if (result?.success !== true) return reply(403);
+      if (result.hostname !== new URL(origin).hostname) return fail(stage, 'hostname', 403);
+      if (result.action !== form.action) return fail(stage, 'action', 403);
+      stage = 'email';
       const text = ['Reply email: ' + input.email];
       if (input.topic) text.push('Project type: ' + input.topic);
       if (input.estimate) text.push('Visitor estimate: ' + input.estimate);
@@ -102,10 +133,12 @@ export default {
         from: sender, to: env.CONTACT_TO, replyTo: input.email,
         subject: form.subject, text: text.join('\n')
       });
-      return reply(sent?.messageId ? 200 : 502);
-    } catch {
-      // Never log visitor content, tokens, addresses or raw provider errors.
-      return reply(503);
+      if (!sent?.messageId) return fail(stage, 'no-confirmation', 502);
+      return reply(200);
+    } catch (error) {
+      if (stage === 'email' && sendErrors.has(error?.code)) return fail(stage, error.code);
+      if (error?.name === 'TimeoutError') return fail(stage, 'timeout');
+      return fail(stage, error instanceof TypeError ? 'type-error' : 'exception');
     }
   }
 };
